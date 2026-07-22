@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0",
+  "lesson_id": "lesson_0010",
+  "display": {"scene_name": "餐厅", "lesson_number": 10, "title": "完成完整餐厅交流综合挑战"},
+  "task_objective": {
+    "task_objective": "Complete an integrated restaurant visit by combining arrival, ordering, problem handling, and checkout skills.",
+    "task_list": [
+      {"task_id": "task_1001", "description": "完成到店与入座交流"},
+      {"task_id": "task_1002", "description": "完成点餐与需求说明"},
+      {"task_id": "task_1003", "description": "处理一次订单变化或问题"},
+      {"task_id": "task_1004", "description": "完成结账并结束交流"}
+    ],
+    "success_condition": "Evaluate completion by four integrated real-world tasks. This lesson reviews prior vocabulary and introduces no new target words."
+  },
+  "difficulty": {"level": "Lv3", "vocabulary_count": 7, "sentence_complexity": "mixed", "dialogue_rounds": 4, "user_expression_level": "medium", "tolerance_level": "medium"},
+  "content": {
+    "scene": {
+      "scene_id": "restaurant_lesson_10", "scene_name": "Complete restaurant challenge", "description": "A complete restaurant visit review with arrival, ordering, service, and checkout objects.",
+      "image_path": "assets/images/scenes/lesson-10-challenge.png", "image_style": "warm_cartoon_lifestyle_illustration", "image_ratio": "1672:941",
+      "hotspots": [
+        {"word": "reservation", "x": 76, "y": 21, "width": 23, "height": 58, "label_position": {"visible": true, "x": 77, "y": 5}},
+        {"word": "table", "x": 0, "y": 71, "width": 74, "height": 29, "label_position": {"visible": true, "x": 4, "y": 72}},
+        {"word": "menu", "x": 18, "y": 55, "width": 21, "height": 29, "label_position": {"visible": true, "x": 14, "y": 46}},
+        {"word": "order", "x": 58, "y": 45, "width": 9, "height": 18, "label_position": {"visible": true, "x": 55, "y": 34}},
+        {"word": "replace", "x": 41, "y": 52, "width": 28, "height": 24, "label_position": {"visible": true, "x": 44, "y": 45}},
+        {"word": "bill", "x": 42, "y": 81, "width": 18, "height": 16, "label_position": {"visible": true, "x": 42, "y": 72}},
+        {"word": "receipt", "x": 54, "y": 84, "width": 11, "height": 13, "label_position": {"visible": true, "x": 57, "y": 76}}
+      ],
+      "visible_words": ["reservation", "table", "menu", "order", "replace", "bill", "receipt"],
+      "related_tasks": ["task_1001", "task_1002", "task_1003", "task_1004"]
+    },
+    "vocabulary": [
+      {"vocab_id": "vocab_1001", "word": "reservation", "translation": "预约", "part_of_speech": "noun", "presentation_stage": "scene", "learning_role": "review", "pronunciation": {"accent": "en-US", "ipa": "/ˌrez.ɚˈveɪ.ʃən/", "audio_path": "assets/audio/restaurant/lesson-10/vocabulary/reservation.wav"}, "related_phrases": ["I have a reservation."], "recognition_required": true, "spelling_required": true},
+      {"vocab_id": "vocab_1002", "word": "table", "translation": "餐桌", "part_of_speech": "noun", "presentation_stage": "scene", "learning_role": "review", "pronunciation": {"accent": "en-US", "ipa": "/ˈteɪ.bəl/", "audio_path": "assets/audio/restaurant/lesson-10/vocabulary/table.wav"}, "related_phrases": ["A table for two, please."], "recognition_required": true, "spelling_required": true},
+      {"vocab_id": "vocab_1003", "word": "menu", "translation": "菜单", "part_of_speech": "noun", "presentation_stage": "scene", "learning_role": "review", "pronunciation": {"accent": "en-US", "ipa": "/ˈmen.juː/", "audio_path": "assets/audio/restaurant/lesson-10/vocabulary/menu.wav"}, "related_phrases": ["Could I see the menu?"], "recognition_required": true, "spelling_required": true},
+      {"vocab_id": "vocab_1004", "word": "order", "translation": "点餐", "part_of_speech": "verb / noun", "presentation_stage": "scene", "learning_role": "review", "pronunciation": {"accent": "en-US", "ipa": "/ˈɔːr.dɚ/", "audio_path": "assets/audio/restaurant/lesson-10/vocabulary/order.wav"}, "related_phrases": ["I am ready to order."], "recognition_required": true, "spelling_required": true},
+      {"vocab_id": "vocab_1005", "word": "replace", "translation": "更换", "part_of_speech": "verb", "presentation_stage": "scene", "learning_role": "review", "pronunciation": {"accent": "en-US", "ipa": "/rɪˈpleɪs/", "audio_path": "assets/audio/restaurant/lesson-10/vocabulary/replace.wav"}, "related_phrases": ["Could you replace this dish?"], "recognition_required": true, "spelling_required": true},
+      {"vocab_id": "vocab_1006", "word": "bill", "translation": "账单", "part_of_speech": "noun", "presentation_stage": "scene", "learning_role": "review", "pronunciation": {"accent": "en-US", "ipa": "/bɪl/", "audio_path": "assets/audio/restaurant/lesson-10/vocabulary/bill.wav"}, "related_phrases": ["Could I have the bill?"], "recognition_required": true, "spelling_required": true},
+      {"vocab_id": "vocab_1007", "word": "receipt", "translation": "小票", "part_of_speech": "noun", "presentation_stage": "scene", "learning_role": "review", "pronunciation": {"accent": "en-US", "ipa": "/rɪˈsiːt/", "audio_path": "assets/audio/restaurant/lesson-10/vocabulary/receipt.wav"}, "related_phrases": ["May I have the receipt?"], "recognition_required": true, "spelling_required": true}
+    ],
+    "recognition": {"mode": "listen_and_choose_word", "target_vocab_ids": ["vocab_1001", "vocab_1002", "vocab_1003", "vocab_1004", "vocab_1005", "vocab_1006", "vocab_1007"], "distractor_words": ["school", "driver", "window", "hotel", "phone", "ticket", "teacher", "book", "kitchen", "coffee", "clock", "queue"], "options_per_question": 4, "retry_wrong_words_once": true, "second_wrong_action": "needs_review"},
+    "spelling": {"mode": "dialogue_cloze", "attempt_limit": 3, "option_provided": false, "case_sensitive": false, "dialogues": [
+      {"dialogue_id": "dialogue_1001", "title": "Arrival and ordering review", "items": [
+        {"sentence_id": "sentence_1001", "speaker": "customer", "full_sentence": "I have a reservation.", "blank_sentence": "I have a ______.", "answer": "reservation", "audio": "assets/audio/restaurant/lesson-10/spelling/sentence_1001.wav"},
+        {"sentence_id": "sentence_1002", "speaker": "customer", "full_sentence": "A table for two, please.", "blank_sentence": "A ______ for two, please.", "answer": "table", "audio": "assets/audio/restaurant/lesson-10/spelling/sentence_1002.wav"},
+        {"sentence_id": "sentence_1003", "speaker": "customer", "full_sentence": "Could I see the menu?", "blank_sentence": "Could I see the ______?", "answer": "menu", "audio": "assets/audio/restaurant/lesson-10/spelling/sentence_1003.wav"},
+        {"sentence_id": "sentence_1004", "speaker": "customer", "full_sentence": "I am ready to order.", "blank_sentence": "I am ready to ______.", "answer": "order", "audio": "assets/audio/restaurant/lesson-10/spelling/sentence_1004.wav"}
+      ]},
+      {"dialogue_id": "dialogue_1002", "title": "Problem and checkout review", "items": [
+        {"sentence_id": "sentence_1005", "speaker": "customer", "full_sentence": "Could you replace this dish?", "blank_sentence": "Could you ______ this dish?", "answer": "replace", "audio": "assets/audio/restaurant/lesson-10/spelling/sentence_1005.wav"},
+        {"sentence_id": "sentence_1006", "speaker": "customer", "full_sentence": "Could I have the bill?", "blank_sentence": "Could I have the ______?", "answer": "bill", "audio": "assets/audio/restaurant/lesson-10/spelling/sentence_1006.wav"},
+        {"sentence_id": "sentence_1007", "speaker": "customer", "full_sentence": "May I have the receipt?", "blank_sentence": "May I have the ______?", "answer": "receipt", "audio": "assets/audio/restaurant/lesson-10/spelling/sentence_1007.wav"}
+      ]}
+    ]},
+    "roleplay": {
+      "roleplay_id": "restaurant_lesson_10_roleplay", "mode": "task_state_machine", "context": "The customer completes a full restaurant visit using skills from the previous lessons.", "roles": {"ai": "restaurant staff", "user": "customer"},
+      "tasks": ["task_1001", "task_1002", "task_1003", "task_1004"],
+      "task_rules": [
+        {"task_id": "task_1001", "description": "完成到店与入座交流", "response_hint_zh": "请用英语说明人数并请求座位。", "required_intents": ["provide_people_number", "request_table"], "required_entities": ["people"], "follow_up_prompt": "How many people, and would you like a table?", "simplified_prompt": "One or two? A table?", "completion_conditions": {"match_mode": "any", "minimum_matches": 2}},
+        {"task_id": "task_1002", "description": "完成点餐与需求说明", "response_hint_zh": "请用英语选择食物和饮料，并说明需要。", "required_intents": ["order_food", "order_drink"], "required_entities": ["food", "drink"], "follow_up_prompt": "What would you like to eat and drink?", "simplified_prompt": "Food and drink?", "completion_conditions": {"match_mode": "any", "minimum_matches": 2}},
+        {"task_id": "task_1003", "description": "处理一次订单变化或问题", "response_hint_zh": "请用英语说明问题并请求更换。", "required_intents": ["report_wrong_dish", "request_replacement"], "required_entities": ["problem_item"], "follow_up_prompt": "Is everything okay with your order?", "simplified_prompt": "Wrong dish? Replace it?", "completion_conditions": {"match_mode": "any", "minimum_matches": 2}},
+        {"task_id": "task_1004", "description": "完成结账并结束交流", "response_hint_zh": "请用英语请求账单并选择付款方式。", "required_intents": ["request_bill", "choose_payment_method"], "required_entities": ["payment_method"], "follow_up_prompt": "Would you like the bill, and how would you like to pay?", "simplified_prompt": "Bill? Card or cash?", "completion_conditions": {"match_mode": "any", "minimum_matches": 2}}
+      ],
+      "states": [
+        {"state_id": "state_1001", "active_tasks": ["task_1001"], "prompt": "Welcome. How many people?"},
+        {"state_id": "state_1002", "active_tasks": ["task_1002"], "prompt": "What would you like to eat and drink?"},
+        {"state_id": "state_1003", "active_tasks": ["task_1003"], "prompt": "I am sorry, this is not the dish you ordered. What would you like me to do?"},
+        {"state_id": "state_1004", "active_tasks": ["task_1004"], "prompt": "Is there anything else, or would you like the bill?"}
+      ],
+      "evaluation": {"answer_matching": "semantic", "result_types": ["task_completed", "partially_completed", "cannot_progress"], "separate_task_and_language_results": true, "allow_multiple_tasks_per_answer": true},
+      "retry_policy": {"task_retry_limit": 3, "third_failure_action": "skip_and_review"},
+      "completion_prompt": "Excellent. You completed the full restaurant visit."
+    },
+    "summary": {"display_fields": ["lesson_status", "task_summary", "vocabulary_summary", "spelling_summary", "language_summary", "review_items", "recommended_action"]}
+  },
+  "completion_rules": {"task_count": 4, "fully_completed_when": "4/4", "passed_when": "3/4", "not_passed_when": "0-2/4", "interrupted_status": "interrupted", "skipped_tasks_need_review": true}
+}

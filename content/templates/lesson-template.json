@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "lesson_id": "",
+  "display": {
+    "scene_name": "",
+    "lesson_number": null,
+    "title": ""
+  },
+  "task_objective": {
+    "task_objective": "",
+    "task_list": [],
+    "success_condition": ""
+  },
+  "difficulty": {
+    "level": "",
+    "vocabulary_count": 0,
+    "sentence_complexity": "",
+    "dialogue_rounds": 0,
+    "user_expression_level": "",
+    "tolerance_level": ""
+  },
+  "content": {
+    "scene": {
+      "scene_id": "",
+      "scene_name": "",
+      "description": "",
+      "image_path": "",
+      "image_style": "",
+      "image_ratio": "",
+      "hotspots": [],
+      "visible_words": [],
+      "related_tasks": []
+    },
+    "vocabulary": [],
+    "recognition": {},
+    "spelling": {},
+    "roleplay": {},
+    "summary": {}
+  },
+  "completion_rules": {}
+}

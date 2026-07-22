@@ -1,0 +1,107 @@
+{
+  "schema_version": "1.0",
+  "lesson_id": "lesson_0004",
+  "display": {
+    "scene_name": "餐厅",
+    "lesson_number": 8,
+    "title": "说明点餐问题，请求合理处理"
+  },
+  "task_objective": {
+    "task_objective": "Report problems with a restaurant order, request a replacement, and confirm the solution.",
+    "task_list": [
+      {"task_id": "task_401", "description": "说明菜品错误"},
+      {"task_id": "task_402", "description": "说明饮料缺少"},
+      {"task_id": "task_403", "description": "请求更换"},
+      {"task_id": "task_404", "description": "确认问题解决"}
+    ],
+    "success_condition": "Evaluate completion by the four problem-solving tasks; language accuracy is recorded separately."
+  },
+  "difficulty": {
+    "level": "Lv3",
+    "vocabulary_count": 7,
+    "sentence_complexity": "simple_problem_solving",
+    "dialogue_rounds": 3,
+    "user_expression_level": "medium",
+    "tolerance_level": "high"
+  },
+  "content": {
+    "scene": {
+      "scene_id": "restaurant_lesson_04",
+      "scene_name": "Reporting an order problem",
+      "description": "A customer explains a wrong dish, a missing drink, and asks the waiter for a replacement.",
+      "image_path": "assets/images/scenes/lesson-04-problems.png",
+      "image_style": "warm_cartoon_lifestyle_illustration",
+      "image_ratio": "1672:941",
+      "hotspots": [
+        {"word": "wrong", "x": 39, "y": 69, "width": 18, "height": 17, "label_position": {"visible": true, "x": 38, "y": 42}},
+        {"word": "cold", "x": 2, "y": 73, "width": 15, "height": 17, "label_position": {"visible": true, "x": 2, "y": 58}},
+        {"word": "missing", "x": 19, "y": 72, "width": 15, "height": 16, "label_position": {"visible": true, "x": 18, "y": 58}},
+        {"word": "spill", "x": 31, "y": 79, "width": 17, "height": 18, "label_position": {"visible": true, "x": 31, "y": 82}},
+        {"word": "dish", "x": 61, "y": 54, "width": 19, "height": 17, "label_position": {"visible": true, "x": 63, "y": 31}},
+        {"word": "drink", "x": 55, "y": 63, "width": 7, "height": 19, "label_position": {"visible": true, "x": 54, "y": 72}},
+        {"word": "replace", "x": 63, "y": 44, "width": 21, "height": 25, "label_position": {"visible": true, "x": 80, "y": 15}}
+      ],
+      "visible_words": ["wrong", "cold", "missing", "spill", "dish", "drink", "replace"],
+      "related_tasks": ["task_401", "task_402", "task_403", "task_404"]
+    },
+    "vocabulary": [
+      {"vocab_id": "vocab_401", "word": "wrong", "translation": "错误的", "part_of_speech": "adjective", "presentation_stage": "scene", "learning_role": "task_language", "pronunciation": {"accent": "en-US", "ipa": "/rɔːŋ/"}, "related_phrases": ["This is the wrong dish."], "recognition_required": true, "spelling_required": true},
+      {"vocab_id": "vocab_402", "word": "cold", "translation": "冷的", "part_of_speech": "adjective", "presentation_stage": "scene", "learning_role": "problem_description", "pronunciation": {"accent": "en-US", "ipa": "/koʊld/"}, "related_phrases": ["The soup is cold."], "recognition_required": true, "spelling_required": true},
+      {"vocab_id": "vocab_403", "word": "missing", "translation": "缺少的", "part_of_speech": "adjective", "presentation_stage": "scene", "learning_role": "task_language", "pronunciation": {"accent": "en-US", "ipa": "/ˈmɪs.ɪŋ/"}, "related_phrases": ["My drink is missing."], "recognition_required": true, "spelling_required": true},
+      {"vocab_id": "vocab_404", "word": "spill", "translation": "洒出", "part_of_speech": "verb / noun", "presentation_stage": "scene", "learning_role": "problem_description", "pronunciation": {"accent": "en-US", "ipa": "/spɪl/"}, "related_phrases": ["I spilled my drink."], "recognition_required": true, "spelling_required": true},
+      {"vocab_id": "vocab_405", "word": "dish", "translation": "菜品", "part_of_speech": "noun", "presentation_stage": "scene", "learning_role": "scene_context", "pronunciation": {"accent": "en-US", "ipa": "/dɪʃ/"}, "related_phrases": ["This dish is not mine."], "recognition_required": true, "spelling_required": true},
+      {"vocab_id": "vocab_406", "word": "drink", "translation": "饮料", "part_of_speech": "noun", "presentation_stage": "scene", "learning_role": "task_language", "pronunciation": {"accent": "en-US", "ipa": "/drɪŋk/"}, "related_phrases": ["My drink has not arrived."], "recognition_required": true, "spelling_required": true},
+      {"vocab_id": "vocab_407", "word": "replace", "translation": "更换", "part_of_speech": "verb", "presentation_stage": "scene", "learning_role": "task_language", "pronunciation": {"accent": "en-US", "ipa": "/rɪˈpleɪs/"}, "related_phrases": ["Could you replace it?"], "recognition_required": true, "spelling_required": true}
+    ],
+    "recognition": {
+      "mode": "listen_and_choose_word",
+      "target_vocab_ids": ["vocab_401", "vocab_402", "vocab_403", "vocab_404", "vocab_405", "vocab_406", "vocab_407"],
+      "distractor_words": ["ticket", "school", "window", "garden", "phone", "hotel", "coffee", "banana", "wallet", "table", "kitchen", "chef"],
+      "options_per_question": 4,
+      "retry_wrong_words_once": true,
+      "second_wrong_action": "needs_review"
+    },
+    "spelling": {
+      "mode": "dialogue_cloze",
+      "attempt_limit": 3,
+      "option_provided": false,
+      "case_sensitive": false,
+      "dialogues": [
+        {"dialogue_id": "dialogue_401", "title": "Explaining the problem", "items": [
+          {"sentence_id": "sentence_401", "speaker": "customer", "full_sentence": "This is the wrong dish.", "blank_sentence": "This is the ______ dish.", "answer": "wrong"},
+          {"sentence_id": "sentence_402", "speaker": "customer", "full_sentence": "The soup is cold.", "blank_sentence": "The soup is ______.", "answer": "cold"},
+          {"sentence_id": "sentence_403", "speaker": "customer", "full_sentence": "My drink is missing.", "blank_sentence": "My drink is ______.", "answer": "missing"},
+          {"sentence_id": "sentence_404", "speaker": "customer", "full_sentence": "I spilled my drink.", "blank_sentence": "I ______ my drink.", "answer": "spill"}
+        ]},
+        {"dialogue_id": "dialogue_402", "title": "Requesting a solution", "items": [
+          {"sentence_id": "sentence_405", "speaker": "customer", "full_sentence": "This dish is not mine.", "blank_sentence": "This ______ is not mine.", "answer": "dish"},
+          {"sentence_id": "sentence_406", "speaker": "waiter", "full_sentence": "I will bring your drink.", "blank_sentence": "I will bring your ______.", "answer": "drink"},
+          {"sentence_id": "sentence_407", "speaker": "customer", "full_sentence": "Could you replace it?", "blank_sentence": "Could you ______ it?", "answer": "replace"}
+        ]}
+      ]
+    },
+    "roleplay": {
+      "roleplay_id": "restaurant_lesson_04_roleplay",
+      "mode": "task_state_machine",
+      "context": "The customer reports problems with an order and asks the waiter to solve them.",
+      "roles": {"ai": "restaurant waiter", "user": "customer"},
+      "tasks": ["task_401", "task_402", "task_403", "task_404"],
+      "task_rules": [
+        {"task_id": "task_401", "description": "说明菜品错误", "response_hint_zh": "请用英语说明菜品不对。", "required_intents": ["report_wrong_dish"], "required_entities": ["problem_item"], "follow_up_prompt": "What is wrong with the dish?", "simplified_prompt": "Is this the wrong dish?", "completion_conditions": {"match_mode": "any", "minimum_matches": 1}},
+        {"task_id": "task_402", "description": "说明饮料缺少", "response_hint_zh": "请用英语告诉服务员饮料还没有送来。", "required_intents": ["report_missing_drink"], "required_entities": ["missing_item"], "follow_up_prompt": "Is anything else missing?", "simplified_prompt": "Is your drink missing?", "completion_conditions": {"match_mode": "any", "minimum_matches": 1}},
+        {"task_id": "task_403", "description": "请求更换", "response_hint_zh": "请用英语请求更换错误的菜品。", "required_intents": ["request_replacement"], "required_entities": [], "follow_up_prompt": "What would you like me to do?", "simplified_prompt": "Would you like a replacement?", "completion_conditions": {"match_mode": "any", "minimum_matches": 1}},
+        {"task_id": "task_404", "description": "确认问题解决", "response_hint_zh": "请用英语确认问题已经解决。", "required_intents": ["confirm_resolution"], "required_entities": [], "follow_up_prompt": "Is everything okay now?", "simplified_prompt": "Is it okay now?", "completion_conditions": {"match_mode": "any", "minimum_matches": 1}}
+      ],
+      "states": [
+        {"state_id": "state_401", "active_tasks": ["task_401", "task_402"], "prompt": "Is everything okay with your order? What seems to be the problem?"},
+        {"state_id": "state_402", "active_tasks": ["task_403"], "prompt": "I am sorry about that. What would you like me to do?"},
+        {"state_id": "state_403", "active_tasks": ["task_404"], "prompt": "Here is the correct dish and your drink. Is everything okay now?"}
+      ],
+      "evaluation": {"answer_matching": "semantic", "result_types": ["task_completed", "partially_completed", "cannot_progress"], "separate_task_and_language_results": true, "allow_multiple_tasks_per_answer": true},
+      "retry_policy": {"task_retry_limit": 3, "third_failure_action": "skip_and_review"},
+      "completion_prompt": "Thank you for letting me know. Enjoy your meal."
+    },
+    "summary": {"display_fields": ["lesson_status", "task_summary", "vocabulary_summary", "spelling_summary", "language_summary", "review_items", "recommended_action"]}
+  },
+  "completion_rules": {"task_count": 4, "fully_completed_when": "4/4", "passed_when": "3/4", "not_passed_when": "0-2/4", "interrupted_status": "interrupted", "skipped_tasks_need_review": true}
+}

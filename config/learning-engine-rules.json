@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "task_retry_limit": 3,
+  "semantic_answer_matching": true,
+  "allow_multiple_tasks_per_answer": true,
+  "separate_task_and_language_results": true,
+  "technical_skip_enabled": true,
+  "autosave_enabled": true,
+  "resume_interrupted_lesson": true,
+  "asr_error_counts_as_language_error": false,
+  "technical_failure_consumes_attempt": false,
+  "nonresponsive_user": {
+    "first_attempt": "natural_reprompt",
+    "second_attempt": "simplify_and_offer_choice",
+    "third_attempt": "retry_skip_or_continue"
+  },
+  "technical_skip": {
+    "statuses": ["technical_skip", "no_response_skip"],
+    "task_status": "unverified",
+    "consumes_task_language_attempt": false
+  },
+  "interruption": {
+    "save_completed_modules": true,
+    "resume_from_last_successful_save": true,
+    "resume_roleplay_from_current_incomplete_task": true,
+    "do_not_resume_from_mid_sentence": true,
+    "new_attempt_keeps_history": true
+  }
+}

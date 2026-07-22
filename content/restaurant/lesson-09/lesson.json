@@ -1,0 +1,76 @@
+{
+  "schema_version": "1.0",
+  "lesson_id": "lesson_0009",
+  "display": {"scene_name": "餐厅", "lesson_number": 7, "title": "用餐中请求服务并打包"},
+  "task_objective": {
+    "task_objective": "Request common table service and ask to take leftover food away.",
+    "task_list": [
+      {"task_id": "task_901", "description": "请求续杯或加水"},
+      {"task_id": "task_902", "description": "请求餐巾或餐具"},
+      {"task_id": "task_903", "description": "请求打包剩余食物"},
+      {"task_id": "task_904", "description": "接过打包物品并作出回应"}
+    ],
+    "success_condition": "Evaluate completion by the four table-service and takeaway tasks; politeness is reported separately."
+  },
+  "difficulty": {"level": "Lv2", "vocabulary_count": 7, "sentence_complexity": "simple_compound", "dialogue_rounds": 3, "user_expression_level": "medium", "tolerance_level": "high"},
+  "content": {
+    "scene": {
+      "scene_id": "restaurant_lesson_09", "scene_name": "Table service and takeaway", "description": "A customer requests table service and packs leftover food.",
+      "image_path": "assets/images/scenes/lesson-07-service.png", "image_style": "warm_cartoon_lifestyle_illustration", "image_ratio": "1672:941",
+      "hotspots": [
+        {"word": "napkin", "x": 14, "y": 76, "width": 19, "height": 17, "label_position": {"visible": true, "x": 12, "y": 65}},
+        {"word": "knife", "x": 32, "y": 76, "width": 7, "height": 20, "label_position": {"visible": true, "x": 27, "y": 83}},
+        {"word": "spoon", "x": 54, "y": 78, "width": 8, "height": 18, "label_position": {"visible": true, "x": 50, "y": 83}},
+        {"word": "refill", "x": 50, "y": 44, "width": 14, "height": 33, "label_position": {"visible": true, "x": 51, "y": 36}},
+        {"word": "box", "x": 66, "y": 64, "width": 16, "height": 23, "label_position": {"visible": true, "x": 65, "y": 54}},
+        {"word": "leftovers", "x": 38, "y": 72, "width": 17, "height": 19, "label_position": {"visible": true, "x": 39, "y": 61}},
+        {"word": "takeaway", "x": 78, "y": 45, "width": 20, "height": 45, "label_position": {"visible": true, "x": 79, "y": 39}}
+      ],
+      "visible_words": ["napkin", "knife", "spoon", "refill", "box", "leftovers", "takeaway"],
+      "related_tasks": ["task_901", "task_902", "task_903", "task_904"]
+    },
+    "vocabulary": [
+      {"vocab_id": "vocab_901", "word": "napkin", "translation": "餐巾", "part_of_speech": "noun", "presentation_stage": "scene", "learning_role": "task_language", "pronunciation": {"accent": "en-US", "ipa": "/ˈnæp.kɪn/", "audio_path": "assets/audio/restaurant/lesson-09/vocabulary/napkin.wav"}, "related_phrases": ["Could I have a napkin?"], "recognition_required": true, "spelling_required": true},
+      {"vocab_id": "vocab_902", "word": "knife", "translation": "餐刀", "part_of_speech": "noun", "presentation_stage": "scene", "learning_role": "task_language", "pronunciation": {"accent": "en-US", "ipa": "/naɪf/", "audio_path": "assets/audio/restaurant/lesson-09/vocabulary/knife.wav"}, "related_phrases": ["Could I have a knife?"], "recognition_required": true, "spelling_required": true},
+      {"vocab_id": "vocab_903", "word": "spoon", "translation": "勺子", "part_of_speech": "noun", "presentation_stage": "scene", "learning_role": "task_language", "pronunciation": {"accent": "en-US", "ipa": "/spuːn/", "audio_path": "assets/audio/restaurant/lesson-09/vocabulary/spoon.wav"}, "related_phrases": ["I need a spoon."], "recognition_required": true, "spelling_required": true},
+      {"vocab_id": "vocab_904", "word": "refill", "translation": "续杯", "part_of_speech": "noun / verb", "presentation_stage": "scene", "learning_role": "task_language", "pronunciation": {"accent": "en-US", "ipa": "/ˌriːˈfɪl/", "audio_path": "assets/audio/restaurant/lesson-09/vocabulary/refill.wav"}, "related_phrases": ["Could I have a refill?"], "recognition_required": true, "spelling_required": true},
+      {"vocab_id": "vocab_905", "word": "box", "translation": "打包盒", "part_of_speech": "noun", "presentation_stage": "scene", "learning_role": "task_language", "pronunciation": {"accent": "en-US", "ipa": "/bɑːks/", "audio_path": "assets/audio/restaurant/lesson-09/vocabulary/box.wav"}, "related_phrases": ["Could I have a box?"], "recognition_required": true, "spelling_required": true},
+      {"vocab_id": "vocab_906", "word": "leftovers", "translation": "剩余食物", "part_of_speech": "noun", "presentation_stage": "scene", "learning_role": "scene_context", "pronunciation": {"accent": "en-US", "ipa": "/ˈleftˌoʊ.vɚz/", "audio_path": "assets/audio/restaurant/lesson-09/vocabulary/leftovers.wav"}, "related_phrases": ["Please pack the leftovers."], "recognition_required": true, "spelling_required": true},
+      {"vocab_id": "vocab_907", "word": "takeaway", "translation": "打包带走", "part_of_speech": "noun / adjective", "presentation_stage": "scene", "learning_role": "task_language", "pronunciation": {"accent": "en-US", "ipa": "/ˈteɪk.ə.weɪ/", "audio_path": "assets/audio/restaurant/lesson-09/vocabulary/takeaway.wav"}, "related_phrases": ["This is for takeaway."], "recognition_required": true, "spelling_required": true}
+    ],
+    "recognition": {"mode": "listen_and_choose_word", "target_vocab_ids": ["vocab_901", "vocab_902", "vocab_903", "vocab_904", "vocab_905", "vocab_906", "vocab_907"], "distractor_words": ["wallet", "host", "special", "queue", "ticket", "cash", "menu", "table", "window", "hotel", "school", "driver"], "options_per_question": 4, "retry_wrong_words_once": true, "second_wrong_action": "needs_review"},
+    "spelling": {"mode": "dialogue_cloze", "attempt_limit": 3, "option_provided": false, "case_sensitive": false, "dialogues": [
+      {"dialogue_id": "dialogue_901", "title": "Requesting table service", "items": [
+        {"sentence_id": "sentence_901", "speaker": "customer", "full_sentence": "Could I have a napkin?", "blank_sentence": "Could I have a ______?", "answer": "napkin", "audio": "assets/audio/restaurant/lesson-09/spelling/sentence_901.wav"},
+        {"sentence_id": "sentence_902", "speaker": "customer", "full_sentence": "Could I have a knife?", "blank_sentence": "Could I have a ______?", "answer": "knife", "audio": "assets/audio/restaurant/lesson-09/spelling/sentence_902.wav"},
+        {"sentence_id": "sentence_903", "speaker": "customer", "full_sentence": "I need a spoon.", "blank_sentence": "I need a ______.", "answer": "spoon", "audio": "assets/audio/restaurant/lesson-09/spelling/sentence_903.wav"},
+        {"sentence_id": "sentence_904", "speaker": "customer", "full_sentence": "Could I have a refill?", "blank_sentence": "Could I have a ______?", "answer": "refill", "audio": "assets/audio/restaurant/lesson-09/spelling/sentence_904.wav"}
+      ]},
+      {"dialogue_id": "dialogue_902", "title": "Packing leftover food", "items": [
+        {"sentence_id": "sentence_905", "speaker": "customer", "full_sentence": "Could I have a box?", "blank_sentence": "Could I have a ______?", "answer": "box", "audio": "assets/audio/restaurant/lesson-09/spelling/sentence_905.wav"},
+        {"sentence_id": "sentence_906", "speaker": "customer", "full_sentence": "Please pack the leftovers.", "blank_sentence": "Please pack the ______.", "answer": "leftovers", "audio": "assets/audio/restaurant/lesson-09/spelling/sentence_906.wav"},
+        {"sentence_id": "sentence_907", "speaker": "customer", "full_sentence": "This is for takeaway.", "blank_sentence": "This is for ______.", "answer": "takeaway", "audio": "assets/audio/restaurant/lesson-09/spelling/sentence_907.wav"}
+      ]}
+    ]},
+    "roleplay": {
+      "roleplay_id": "restaurant_lesson_09_roleplay", "mode": "task_state_machine", "context": "The customer requests table service and asks to pack leftover food.", "roles": {"ai": "restaurant waiter", "user": "customer"},
+      "tasks": ["task_901", "task_902", "task_903", "task_904"],
+      "task_rules": [
+        {"task_id": "task_901", "description": "请求续杯或加水", "response_hint_zh": "请用英语请求续杯或加水。", "required_intents": ["request_refill"], "required_entities": ["drink"], "follow_up_prompt": "Would you like more water?", "simplified_prompt": "Water refill?", "completion_conditions": {"match_mode": "any", "minimum_matches": 1}},
+        {"task_id": "task_902", "description": "请求餐巾或餐具", "response_hint_zh": "请用英语请求餐巾、餐刀或勺子。", "required_intents": ["request_table_item"], "required_entities": ["table_item"], "follow_up_prompt": "Do you need a napkin or any cutlery?", "simplified_prompt": "Napkin, knife, or spoon?", "completion_conditions": {"match_mode": "any", "minimum_matches": 1}},
+        {"task_id": "task_903", "description": "请求打包剩余食物", "response_hint_zh": "请用英语请求把剩余食物打包。", "required_intents": ["request_takeaway"], "required_entities": [], "follow_up_prompt": "Would you like a box for the leftovers?", "simplified_prompt": "Takeaway box?", "completion_conditions": {"match_mode": "any", "minimum_matches": 1}},
+        {"task_id": "task_904", "description": "接过打包物品并作出回应", "response_hint_zh": "请用英语回应已经拿到打包物品。", "required_intents": ["acknowledge_takeaway"], "required_entities": [], "follow_up_prompt": "Here is your takeaway bag. Is that okay?", "simplified_prompt": "Your bag. Okay?", "completion_conditions": {"match_mode": "any", "minimum_matches": 1}}
+      ],
+      "states": [
+        {"state_id": "state_901", "active_tasks": ["task_901", "task_902"], "prompt": "Is there anything else you need at the table?"},
+        {"state_id": "state_902", "active_tasks": ["task_903"], "prompt": "Would you like to take the leftovers home?"},
+        {"state_id": "state_903", "active_tasks": ["task_904"], "prompt": "Here is your takeaway bag."}
+      ],
+      "evaluation": {"answer_matching": "semantic", "result_types": ["task_completed", "partially_completed", "cannot_progress"], "separate_task_and_language_results": true, "allow_multiple_tasks_per_answer": true},
+      "retry_policy": {"task_retry_limit": 3, "third_failure_action": "skip_and_review"},
+      "completion_prompt": "You have completed the table-service and takeaway tasks."
+    },
+    "summary": {"display_fields": ["lesson_status", "task_summary", "vocabulary_summary", "spelling_summary", "language_summary", "review_items", "recommended_action"]}
+  },
+  "completion_rules": {"task_count": 4, "fully_completed_when": "4/4", "passed_when": "3/4", "not_passed_when": "0-2/4", "interrupted_status": "interrupted", "skipped_tasks_need_review": true}
+}

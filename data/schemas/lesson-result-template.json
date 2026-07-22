@@ -1,0 +1,38 @@
+{
+  "result_schema_version": "1.0",
+  "result_id": "",
+  "user_id": "",
+  "lesson_id": "",
+  "attempt_id": "",
+  "lesson_status": "",
+  "task_results": [],
+  "vocabulary_result": {
+    "total_words": 0,
+    "first_try_correct": 0,
+    "retry_correct": 0,
+    "wrong_words": [],
+    "needs_review": []
+  },
+  "spelling_result": {
+    "total_items": 0,
+    "first_try_correct": 0,
+    "retry_correct": 0,
+    "revealed_answers": 0,
+    "mistakes": []
+  },
+  "roleplay_result": {
+    "completed_states": [],
+    "skipped_tasks": [],
+    "unverified_tasks": [],
+    "attempt_history": []
+  },
+  "language_result": {
+    "pronunciation": [],
+    "grammar": [],
+    "wording": [],
+    "natural_expression": [],
+    "errors": []
+  },
+  "review_items": [],
+  "recommended_action": ""
+}

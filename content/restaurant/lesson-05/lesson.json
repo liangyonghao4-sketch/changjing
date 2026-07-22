@@ -1,0 +1,107 @@
+{
+  "schema_version": "1.0",
+  "lesson_id": "lesson_0005",
+  "display": {
+    "scene_name": "餐厅",
+    "lesson_number": 9,
+    "title": "完成结账并离开餐厅"
+  },
+  "task_objective": {
+    "task_objective": "Finish a restaurant visit by requesting the bill, choosing a payment method, completing payment, and receiving the receipt.",
+    "task_list": [
+      {"task_id": "task_501", "description": "请求账单"},
+      {"task_id": "task_502", "description": "选择付款方式"},
+      {"task_id": "task_503", "description": "完成付款"},
+      {"task_id": "task_504", "description": "接收小票并结束交流"}
+    ],
+    "success_condition": "Evaluate completion by the four checkout tasks; politeness and language accuracy are reported separately."
+  },
+  "difficulty": {
+    "level": "Lv3",
+    "vocabulary_count": 7,
+    "sentence_complexity": "integrated_challenge",
+    "dialogue_rounds": 3,
+    "user_expression_level": "medium",
+    "tolerance_level": "high"
+  },
+  "content": {
+    "scene": {
+      "scene_id": "restaurant_lesson_05",
+      "scene_name": "Paying and leaving",
+      "description": "A customer requests the bill, pays by card, and receives a receipt from the waiter.",
+      "image_path": "assets/images/scenes/lesson-05-payment.png",
+      "image_style": "warm_cartoon_lifestyle_illustration",
+      "image_ratio": "1672:941",
+      "hotspots": [
+        {"word": "bill", "x": 43, "y": 48, "width": 18, "height": 19, "label_position": {"visible": true, "x": 40, "y": 31}},
+        {"word": "card", "x": 28, "y": 57, "width": 10, "height": 10, "label_position": {"visible": true, "x": 19, "y": 43}},
+        {"word": "cash", "x": 33, "y": 82, "width": 14, "height": 12, "label_position": {"visible": true, "x": 28, "y": 68}},
+        {"word": "receipt", "x": 48, "y": 82, "width": 8, "height": 14, "label_position": {"visible": true, "x": 46, "y": 67}},
+        {"word": "tip", "x": 60, "y": 82, "width": 10, "height": 12, "label_position": {"visible": true, "x": 64, "y": 69}},
+        {"word": "terminal", "x": 60, "y": 60, "width": 10, "height": 17, "label_position": {"visible": true, "x": 68, "y": 47}},
+        {"word": "wallet", "x": 18, "y": 82, "width": 13, "height": 13, "label_position": {"visible": true, "x": 8, "y": 71}}
+      ],
+      "visible_words": ["bill", "card", "cash", "receipt", "tip", "terminal", "wallet"],
+      "related_tasks": ["task_501", "task_502", "task_503", "task_504"]
+    },
+    "vocabulary": [
+      {"vocab_id": "vocab_501", "word": "bill", "translation": "账单", "part_of_speech": "noun", "presentation_stage": "scene", "learning_role": "task_language", "pronunciation": {"accent": "en-US", "ipa": "/bɪl/"}, "related_phrases": ["Could I have the bill?"], "recognition_required": true, "spelling_required": true},
+      {"vocab_id": "vocab_502", "word": "card", "translation": "银行卡", "part_of_speech": "noun", "presentation_stage": "scene", "learning_role": "task_language", "pronunciation": {"accent": "en-US", "ipa": "/kɑːrd/"}, "related_phrases": ["I will pay by card."], "recognition_required": true, "spelling_required": true},
+      {"vocab_id": "vocab_503", "word": "cash", "translation": "现金", "part_of_speech": "noun", "presentation_stage": "scene", "learning_role": "payment_option", "pronunciation": {"accent": "en-US", "ipa": "/kæʃ/"}, "related_phrases": ["Can I pay in cash?"], "recognition_required": true, "spelling_required": true},
+      {"vocab_id": "vocab_504", "word": "receipt", "translation": "小票", "part_of_speech": "noun", "presentation_stage": "scene", "learning_role": "task_language", "pronunciation": {"accent": "en-US", "ipa": "/rɪˈsiːt/"}, "related_phrases": ["Could I have the receipt?"], "recognition_required": true, "spelling_required": true},
+      {"vocab_id": "vocab_505", "word": "tip", "translation": "小费", "part_of_speech": "noun", "presentation_stage": "scene", "learning_role": "scene_context", "pronunciation": {"accent": "en-US", "ipa": "/tɪp/"}, "related_phrases": ["The tip is included."], "recognition_required": true, "spelling_required": true},
+      {"vocab_id": "vocab_506", "word": "terminal", "translation": "刷卡机", "part_of_speech": "noun", "presentation_stage": "scene", "learning_role": "scene_context", "pronunciation": {"accent": "en-US", "ipa": "/ˈtɝː.mə.nəl/"}, "related_phrases": ["Please use the card terminal."], "recognition_required": true, "spelling_required": true},
+      {"vocab_id": "vocab_507", "word": "wallet", "translation": "钱包", "part_of_speech": "noun", "presentation_stage": "scene", "learning_role": "scene_context", "pronunciation": {"accent": "en-US", "ipa": "/ˈwɑː.lɪt/"}, "related_phrases": ["My wallet is here."], "recognition_required": true, "spelling_required": true}
+    ],
+    "recognition": {
+      "mode": "listen_and_choose_word",
+      "target_vocab_ids": ["vocab_501", "vocab_502", "vocab_503", "vocab_504", "vocab_505", "vocab_506", "vocab_507"],
+      "distractor_words": ["school", "phone", "garden", "window", "hotel", "ticket", "banana", "kitchen", "waiter", "salad", "coffee", "table"],
+      "options_per_question": 4,
+      "retry_wrong_words_once": true,
+      "second_wrong_action": "needs_review"
+    },
+    "spelling": {
+      "mode": "dialogue_cloze",
+      "attempt_limit": 3,
+      "option_provided": false,
+      "case_sensitive": false,
+      "dialogues": [
+        {"dialogue_id": "dialogue_501", "title": "Requesting the bill", "items": [
+          {"sentence_id": "sentence_501", "speaker": "customer", "full_sentence": "Could I have the bill, please?", "blank_sentence": "Could I have the ______, please?", "answer": "bill"},
+          {"sentence_id": "sentence_502", "speaker": "customer", "full_sentence": "I will pay by card.", "blank_sentence": "I will pay by ______.", "answer": "card"},
+          {"sentence_id": "sentence_503", "speaker": "waiter", "full_sentence": "Would you like to pay in cash?", "blank_sentence": "Would you like to pay in ______?", "answer": "cash"},
+          {"sentence_id": "sentence_504", "speaker": "customer", "full_sentence": "Could I have the receipt?", "blank_sentence": "Could I have the ______?", "answer": "receipt"}
+        ]},
+        {"dialogue_id": "dialogue_502", "title": "Completing payment", "items": [
+          {"sentence_id": "sentence_505", "speaker": "waiter", "full_sentence": "The tip is included.", "blank_sentence": "The ______ is included.", "answer": "tip"},
+          {"sentence_id": "sentence_506", "speaker": "waiter", "full_sentence": "Please use the card terminal.", "blank_sentence": "Please use the card ______.", "answer": "terminal"},
+          {"sentence_id": "sentence_507", "speaker": "customer", "full_sentence": "My wallet is here.", "blank_sentence": "My ______ is here.", "answer": "wallet"}
+        ]}
+      ]
+    },
+    "roleplay": {
+      "roleplay_id": "restaurant_lesson_05_roleplay",
+      "mode": "task_state_machine",
+      "context": "The customer finishes a restaurant visit by requesting and paying the bill.",
+      "roles": {"ai": "restaurant waiter", "user": "customer"},
+      "tasks": ["task_501", "task_502", "task_503", "task_504"],
+      "task_rules": [
+        {"task_id": "task_501", "description": "请求账单", "response_hint_zh": "请用英语请求账单。", "required_intents": ["request_bill"], "required_entities": [], "follow_up_prompt": "Would you like the bill?", "simplified_prompt": "The bill?", "completion_conditions": {"match_mode": "any", "minimum_matches": 1}},
+        {"task_id": "task_502", "description": "选择付款方式", "response_hint_zh": "请用英语说明你想用银行卡付款。", "required_intents": ["choose_payment_method"], "required_entities": ["payment_method"], "follow_up_prompt": "How would you like to pay?", "simplified_prompt": "Card or cash?", "completion_conditions": {"match_mode": "any", "minimum_matches": 1}},
+        {"task_id": "task_503", "description": "完成付款", "response_hint_zh": "请按照服务员提示完成付款并作出回应。", "required_intents": ["complete_payment"], "required_entities": [], "follow_up_prompt": "Please tap your card on the terminal.", "simplified_prompt": "Please tap your card.", "completion_conditions": {"match_mode": "any", "minimum_matches": 1}},
+        {"task_id": "task_504", "description": "接收小票并结束交流", "response_hint_zh": "请接收小票并用英语结束交流。", "required_intents": ["receive_receipt"], "required_entities": [], "follow_up_prompt": "Here is your receipt. Have a nice day.", "simplified_prompt": "Here is your receipt.", "completion_conditions": {"match_mode": "any", "minimum_matches": 1}}
+      ],
+      "states": [
+        {"state_id": "state_501", "active_tasks": ["task_501", "task_502"], "prompt": "How was everything? Would you like the bill?"},
+        {"state_id": "state_502", "active_tasks": ["task_503"], "prompt": "Please tap your card on the terminal."},
+        {"state_id": "state_503", "active_tasks": ["task_504"], "prompt": "Payment complete. Here is your receipt. Have a nice day."}
+      ],
+      "evaluation": {"answer_matching": "semantic", "result_types": ["task_completed", "partially_completed", "cannot_progress"], "separate_task_and_language_results": true, "allow_multiple_tasks_per_answer": true},
+      "retry_policy": {"task_retry_limit": 3, "third_failure_action": "skip_and_review"},
+      "completion_prompt": "Thank you. Have a nice day."
+    },
+    "summary": {"display_fields": ["lesson_status", "task_summary", "vocabulary_summary", "spelling_summary", "language_summary", "review_items", "recommended_action"]}
+  },
+  "completion_rules": {"task_count": 4, "fully_completed_when": "4/4", "passed_when": "3/4", "not_passed_when": "0-2/4", "interrupted_status": "interrupted", "skipped_tasks_need_review": true}
+}

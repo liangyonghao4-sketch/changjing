@@ -1,0 +1,76 @@
+{
+  "schema_version": "1.0",
+  "lesson_id": "lesson_0008",
+  "display": {"scene_name": "餐厅", "lesson_number": 5, "title": "确认数量、熟度并处理售罄"},
+  "task_objective": {
+    "task_objective": "Specify steak doneness and portion choices, choose a side, and respond when an item is sold out.",
+    "task_list": [
+      {"task_id": "task_801", "description": "选择主菜和份量"},
+      {"task_id": "task_802", "description": "说明牛排熟度"},
+      {"task_id": "task_803", "description": "选择配菜"},
+      {"task_id": "task_804", "description": "菜品售罄时选择替代项"}
+    ],
+    "success_condition": "Evaluate completion by the four ordering-detail tasks; natural wording is reported separately."
+  },
+  "difficulty": {"level": "Lv2", "vocabulary_count": 7, "sentence_complexity": "simple_compound", "dialogue_rounds": 3, "user_expression_level": "medium", "tolerance_level": "medium"},
+  "content": {
+    "scene": {
+      "scene_id": "restaurant_lesson_08", "scene_name": "Doneness and availability", "description": "A waiter explains steak doneness, portions, sides, and an unavailable item.",
+      "image_path": "assets/images/scenes/lesson-05-doneness.png", "image_style": "warm_cartoon_lifestyle_illustration", "image_ratio": "1672:941",
+      "hotspots": [
+        {"word": "steak", "x": 25, "y": 74, "width": 34, "height": 23, "label_position": {"visible": true, "x": 36, "y": 66}},
+        {"word": "rare", "x": 13, "y": 53, "width": 13, "height": 14, "label_position": {"visible": true, "x": 8, "y": 42}},
+        {"word": "medium", "x": 26, "y": 53, "width": 13, "height": 14, "label_position": {"visible": true, "x": 23, "y": 41}},
+        {"word": "well-done", "x": 38, "y": 53, "width": 12, "height": 14, "label_position": {"visible": true, "x": 39, "y": 40}},
+        {"word": "side", "x": 4, "y": 78, "width": 20, "height": 20, "label_position": {"visible": true, "x": 3, "y": 67}},
+        {"word": "portion", "x": 49, "y": 76, "width": 28, "height": 22, "label_position": {"visible": true, "x": 56, "y": 66}},
+        {"word": "sold out", "x": 79, "y": 53, "width": 20, "height": 45, "label_position": {"visible": true, "x": 80, "y": 42}}
+      ],
+      "visible_words": ["steak", "rare", "medium", "well-done", "side", "portion", "sold out"],
+      "related_tasks": ["task_801", "task_802", "task_803", "task_804"]
+    },
+    "vocabulary": [
+      {"vocab_id": "vocab_801", "word": "steak", "translation": "牛排", "part_of_speech": "noun", "presentation_stage": "scene", "learning_role": "task_language", "pronunciation": {"accent": "en-US", "ipa": "/steɪk/", "audio_path": "assets/audio/restaurant/lesson-08/vocabulary/steak.wav"}, "related_phrases": ["I would like the steak."], "recognition_required": true, "spelling_required": true},
+      {"vocab_id": "vocab_802", "word": "rare", "translation": "三分熟", "part_of_speech": "adjective", "presentation_stage": "scene", "learning_role": "task_language", "pronunciation": {"accent": "en-US", "ipa": "/rer/", "audio_path": "assets/audio/restaurant/lesson-08/vocabulary/rare.wav"}, "related_phrases": ["Rare, please."], "recognition_required": true, "spelling_required": true},
+      {"vocab_id": "vocab_803", "word": "medium", "translation": "五分熟", "part_of_speech": "adjective", "presentation_stage": "scene", "learning_role": "task_language", "pronunciation": {"accent": "en-US", "ipa": "/ˈmiː.di.əm/", "audio_path": "assets/audio/restaurant/lesson-08/vocabulary/medium.wav"}, "related_phrases": ["Medium, please."], "recognition_required": true, "spelling_required": true},
+      {"vocab_id": "vocab_804", "word": "well-done", "translation": "全熟", "part_of_speech": "adjective", "presentation_stage": "scene", "learning_role": "task_language", "pronunciation": {"accent": "en-US", "ipa": "/ˌwel ˈdʌn/", "audio_path": "assets/audio/restaurant/lesson-08/vocabulary/well-done.wav"}, "related_phrases": ["Well-done, please."], "recognition_required": true, "spelling_required": true},
+      {"vocab_id": "vocab_805", "word": "side", "translation": "配菜", "part_of_speech": "noun", "presentation_stage": "scene", "learning_role": "task_language", "pronunciation": {"accent": "en-US", "ipa": "/saɪd/", "audio_path": "assets/audio/restaurant/lesson-08/vocabulary/side.wav"}, "related_phrases": ["Salad as the side, please."], "recognition_required": true, "spelling_required": true},
+      {"vocab_id": "vocab_806", "word": "portion", "translation": "份量", "part_of_speech": "noun", "presentation_stage": "scene", "learning_role": "task_language", "pronunciation": {"accent": "en-US", "ipa": "/ˈpɔːr.ʃən/", "audio_path": "assets/audio/restaurant/lesson-08/vocabulary/portion.wav"}, "related_phrases": ["A small portion, please."], "recognition_required": true, "spelling_required": true},
+      {"vocab_id": "vocab_807", "word": "sold out", "translation": "售罄", "part_of_speech": "adjective phrase", "presentation_stage": "scene", "learning_role": "task_language", "pronunciation": {"accent": "en-US", "ipa": "/ˌsoʊld ˈaʊt/", "audio_path": "assets/audio/restaurant/lesson-08/vocabulary/sold-out.wav"}, "related_phrases": ["The soup is sold out."], "recognition_required": true, "spelling_required": true}
+    ],
+    "recognition": {"mode": "listen_and_choose_word", "target_vocab_ids": ["vocab_801", "vocab_802", "vocab_803", "vocab_804", "vocab_805", "vocab_806", "vocab_807"], "distractor_words": ["receipt", "queue", "dessert", "host", "window", "wallet", "cold", "missing", "cash", "school", "ticket", "spoon"], "options_per_question": 4, "retry_wrong_words_once": true, "second_wrong_action": "needs_review"},
+    "spelling": {"mode": "dialogue_cloze", "attempt_limit": 3, "option_provided": false, "case_sensitive": false, "dialogues": [
+      {"dialogue_id": "dialogue_801", "title": "Choosing steak and doneness", "items": [
+        {"sentence_id": "sentence_801", "speaker": "customer", "full_sentence": "I would like the steak.", "blank_sentence": "I would like the ______.", "answer": "steak", "audio": "assets/audio/restaurant/lesson-08/spelling/sentence_801.wav"},
+        {"sentence_id": "sentence_802", "speaker": "customer", "full_sentence": "Rare, please.", "blank_sentence": "______, please.", "answer": "rare", "audio": "assets/audio/restaurant/lesson-08/spelling/sentence_802.wav"},
+        {"sentence_id": "sentence_803", "speaker": "customer", "full_sentence": "Medium, please.", "blank_sentence": "______, please.", "answer": "medium", "audio": "assets/audio/restaurant/lesson-08/spelling/sentence_803.wav"},
+        {"sentence_id": "sentence_804", "speaker": "customer", "full_sentence": "Well-done, please.", "blank_sentence": "______, please.", "answer": "well-done", "audio": "assets/audio/restaurant/lesson-08/spelling/sentence_804.wav"}
+      ]},
+      {"dialogue_id": "dialogue_802", "title": "Sides, portions, and availability", "items": [
+        {"sentence_id": "sentence_805", "speaker": "customer", "full_sentence": "Salad as the side, please.", "blank_sentence": "Salad as the ______, please.", "answer": "side", "audio": "assets/audio/restaurant/lesson-08/spelling/sentence_805.wav"},
+        {"sentence_id": "sentence_806", "speaker": "customer", "full_sentence": "A small portion, please.", "blank_sentence": "A small ______, please.", "answer": "portion", "audio": "assets/audio/restaurant/lesson-08/spelling/sentence_806.wav"},
+        {"sentence_id": "sentence_807", "speaker": "waiter", "full_sentence": "The soup is sold out.", "blank_sentence": "The soup is ______.", "answer": "sold out", "audio": "assets/audio/restaurant/lesson-08/spelling/sentence_807.wav"}
+      ]}
+    ]},
+    "roleplay": {
+      "roleplay_id": "restaurant_lesson_08_roleplay", "mode": "task_state_machine", "context": "The customer chooses steak details and responds to an unavailable item.", "roles": {"ai": "restaurant waiter", "user": "customer"},
+      "tasks": ["task_801", "task_802", "task_803", "task_804"],
+      "task_rules": [
+        {"task_id": "task_801", "description": "选择主菜和份量", "response_hint_zh": "请用英语选择牛排并说明份量。", "required_intents": ["choose_main_and_portion"], "required_entities": ["food", "portion"], "follow_up_prompt": "Which main dish and portion would you like?", "simplified_prompt": "Steak? Small or large?", "completion_conditions": {"match_mode": "any", "minimum_matches": 1}},
+        {"task_id": "task_802", "description": "说明牛排熟度", "response_hint_zh": "请用英语说明想要的牛排熟度。", "required_intents": ["specify_doneness"], "required_entities": ["doneness"], "follow_up_prompt": "How would you like your steak cooked?", "simplified_prompt": "Rare, medium, or well-done?", "completion_conditions": {"match_mode": "any", "minimum_matches": 1}},
+        {"task_id": "task_803", "description": "选择配菜", "response_hint_zh": "请用英语选择一种配菜。", "required_intents": ["choose_side"], "required_entities": ["side"], "follow_up_prompt": "Which side would you like?", "simplified_prompt": "Salad or fries?", "completion_conditions": {"match_mode": "any", "minimum_matches": 1}},
+        {"task_id": "task_804", "description": "菜品售罄时选择替代项", "response_hint_zh": "请用英语选择一个替代菜品。", "required_intents": ["choose_alternative"], "required_entities": ["replacement_item"], "follow_up_prompt": "That item is sold out. What would you like instead?", "simplified_prompt": "Sold out. Steak or chicken instead?", "completion_conditions": {"match_mode": "any", "minimum_matches": 1}}
+      ],
+      "states": [
+        {"state_id": "state_801", "active_tasks": ["task_801", "task_802"], "prompt": "What main dish would you like, and how would you like it cooked?"},
+        {"state_id": "state_802", "active_tasks": ["task_803"], "prompt": "Which side would you like?"},
+        {"state_id": "state_803", "active_tasks": ["task_804"], "prompt": "The soup is sold out. What would you like instead?"}
+      ],
+      "evaluation": {"answer_matching": "semantic", "result_types": ["task_completed", "partially_completed", "cannot_progress"], "separate_task_and_language_results": true, "allow_multiple_tasks_per_answer": true},
+      "retry_policy": {"task_retry_limit": 3, "third_failure_action": "skip_and_review"},
+      "completion_prompt": "Great. Your detailed order is confirmed."
+    },
+    "summary": {"display_fields": ["lesson_status", "task_summary", "vocabulary_summary", "spelling_summary", "language_summary", "review_items", "recommended_action"]}
+  },
+  "completion_rules": {"task_count": 4, "fully_completed_when": "4/4", "passed_when": "3/4", "not_passed_when": "0-2/4", "interrupted_status": "interrupted", "skipped_tasks_need_review": true}
+}

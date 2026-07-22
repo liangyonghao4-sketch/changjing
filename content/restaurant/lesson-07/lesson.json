@@ -1,0 +1,76 @@
+{
+  "schema_version": "1.0",
+  "lesson_id": "lesson_0007",
+  "display": {"scene_name": "餐厅", "lesson_number": 3, "title": "询问菜单、推荐和饮食需求"},
+  "task_objective": {
+    "task_objective": "Ask about the menu, request a recommendation, explain a dietary need, and choose a suitable item.",
+    "task_list": [
+      {"task_id": "task_701", "description": "询问今日特餐"},
+      {"task_id": "task_702", "description": "请服务员推荐菜品"},
+      {"task_id": "task_703", "description": "说明过敏或饮食需求"},
+      {"task_id": "task_704", "description": "选择符合需求的菜品"}
+    ],
+    "success_condition": "Evaluate completion by the four menu and dietary communication tasks; language accuracy is reported separately."
+  },
+  "difficulty": {"level": "Lv2", "vocabulary_count": 7, "sentence_complexity": "simple_compound", "dialogue_rounds": 3, "user_expression_level": "medium", "tolerance_level": "high"},
+  "content": {
+    "scene": {
+      "scene_id": "restaurant_lesson_07", "scene_name": "Menu questions and dietary needs", "description": "A customer asks a waiter about menu choices and dietary needs.",
+      "image_path": "assets/images/scenes/lesson-03-menu-needs.png", "image_style": "warm_cartoon_lifestyle_illustration", "image_ratio": "1672:941",
+      "hotspots": [
+        {"word": "special", "x": 77, "y": 16, "width": 22, "height": 49, "label_position": {"visible": true, "x": 78, "y": 3}},
+        {"word": "ingredient", "x": 70, "y": 49, "width": 29, "height": 33, "label_position": {"visible": true, "x": 77, "y": 45}},
+        {"word": "allergy", "x": 72, "y": 73, "width": 14, "height": 26, "label_position": {"visible": true, "x": 76, "y": 76}},
+        {"word": "vegetarian", "x": 13, "y": 75, "width": 25, "height": 23, "label_position": {"visible": true, "x": 10, "y": 63}},
+        {"word": "spicy", "x": 39, "y": 73, "width": 27, "height": 26, "label_position": {"visible": true, "x": 42, "y": 62}},
+        {"word": "dessert", "x": 55, "y": 76, "width": 23, "height": 23, "label_position": {"visible": true, "x": 58, "y": 65}},
+        {"word": "recommendation", "x": 38, "y": 1, "width": 30, "height": 70, "label_position": {"visible": true, "x": 45, "y": 4}}
+      ],
+      "visible_words": ["special", "ingredient", "allergy", "vegetarian", "spicy", "dessert", "recommendation"],
+      "related_tasks": ["task_701", "task_702", "task_703", "task_704"]
+    },
+    "vocabulary": [
+      {"vocab_id": "vocab_701", "word": "special", "translation": "今日特餐", "part_of_speech": "noun", "presentation_stage": "scene", "learning_role": "task_language", "pronunciation": {"accent": "en-US", "ipa": "/ˈspeʃ.əl/", "audio_path": "assets/audio/restaurant/lesson-07/vocabulary/special.wav"}, "related_phrases": ["What is today's special?"], "recognition_required": true, "spelling_required": true},
+      {"vocab_id": "vocab_702", "word": "ingredient", "translation": "食材", "part_of_speech": "noun", "presentation_stage": "scene", "learning_role": "task_language", "pronunciation": {"accent": "en-US", "ipa": "/ɪnˈɡriː.di.ənt/", "audio_path": "assets/audio/restaurant/lesson-07/vocabulary/ingredient.wav"}, "related_phrases": ["What ingredients are in this dish?"], "recognition_required": true, "spelling_required": true},
+      {"vocab_id": "vocab_703", "word": "allergy", "translation": "过敏", "part_of_speech": "noun", "presentation_stage": "scene", "learning_role": "task_language", "pronunciation": {"accent": "en-US", "ipa": "/ˈæl.ɚ.dʒi/", "audio_path": "assets/audio/restaurant/lesson-07/vocabulary/allergy.wav"}, "related_phrases": ["I have a nut allergy."], "recognition_required": true, "spelling_required": true},
+      {"vocab_id": "vocab_704", "word": "vegetarian", "translation": "素食", "part_of_speech": "adjective", "presentation_stage": "scene", "learning_role": "task_language", "pronunciation": {"accent": "en-US", "ipa": "/ˌvedʒ.əˈter.i.ən/", "audio_path": "assets/audio/restaurant/lesson-07/vocabulary/vegetarian.wav"}, "related_phrases": ["Do you have a vegetarian dish?"], "recognition_required": true, "spelling_required": true},
+      {"vocab_id": "vocab_705", "word": "spicy", "translation": "辣的", "part_of_speech": "adjective", "presentation_stage": "scene", "learning_role": "task_language", "pronunciation": {"accent": "en-US", "ipa": "/ˈspaɪ.si/", "audio_path": "assets/audio/restaurant/lesson-07/vocabulary/spicy.wav"}, "related_phrases": ["Is this dish spicy?"], "recognition_required": true, "spelling_required": true},
+      {"vocab_id": "vocab_706", "word": "dessert", "translation": "甜点", "part_of_speech": "noun", "presentation_stage": "scene", "learning_role": "scene_context", "pronunciation": {"accent": "en-US", "ipa": "/dɪˈzɝːt/", "audio_path": "assets/audio/restaurant/lesson-07/vocabulary/dessert.wav"}, "related_phrases": ["The dessert looks good."], "recognition_required": true, "spelling_required": true},
+      {"vocab_id": "vocab_707", "word": "recommendation", "translation": "推荐", "part_of_speech": "noun", "presentation_stage": "scene", "learning_role": "task_language", "pronunciation": {"accent": "en-US", "ipa": "/ˌrek.ə.menˈdeɪ.ʃən/", "audio_path": "assets/audio/restaurant/lesson-07/vocabulary/recommendation.wav"}, "related_phrases": ["What is your recommendation?"], "recognition_required": true, "spelling_required": true}
+    ],
+    "recognition": {"mode": "listen_and_choose_word", "target_vocab_ids": ["vocab_701", "vocab_702", "vocab_703", "vocab_704", "vocab_705", "vocab_706", "vocab_707"], "distractor_words": ["receipt", "wallet", "queue", "window", "driver", "ticket", "cold", "fork", "table", "cash", "hotel", "school"], "options_per_question": 4, "retry_wrong_words_once": true, "second_wrong_action": "needs_review"},
+    "spelling": {"mode": "dialogue_cloze", "attempt_limit": 3, "option_provided": false, "case_sensitive": false, "dialogues": [
+      {"dialogue_id": "dialogue_701", "title": "Asking about the menu", "items": [
+        {"sentence_id": "sentence_701", "speaker": "customer", "full_sentence": "What is today's special?", "blank_sentence": "What is today's ______?", "answer": "special", "audio": "assets/audio/restaurant/lesson-07/spelling/sentence_701.wav"},
+        {"sentence_id": "sentence_702", "speaker": "customer", "full_sentence": "What ingredient is in this dish?", "blank_sentence": "What ______ is in this dish?", "answer": "ingredient", "audio": "assets/audio/restaurant/lesson-07/spelling/sentence_702.wav"},
+        {"sentence_id": "sentence_707", "speaker": "customer", "full_sentence": "What is your recommendation?", "blank_sentence": "What is your ______?", "answer": "recommendation", "audio": "assets/audio/restaurant/lesson-07/spelling/sentence_707.wav"}
+      ]},
+      {"dialogue_id": "dialogue_702", "title": "Explaining dietary needs", "items": [
+        {"sentence_id": "sentence_703", "speaker": "customer", "full_sentence": "I have a nut allergy.", "blank_sentence": "I have a nut ______.", "answer": "allergy", "audio": "assets/audio/restaurant/lesson-07/spelling/sentence_703.wav"},
+        {"sentence_id": "sentence_704", "speaker": "customer", "full_sentence": "Do you have a vegetarian dish?", "blank_sentence": "Do you have a ______ dish?", "answer": "vegetarian", "audio": "assets/audio/restaurant/lesson-07/spelling/sentence_704.wav"},
+        {"sentence_id": "sentence_705", "speaker": "customer", "full_sentence": "Is this dish spicy?", "blank_sentence": "Is this dish ______?", "answer": "spicy", "audio": "assets/audio/restaurant/lesson-07/spelling/sentence_705.wav"},
+        {"sentence_id": "sentence_706", "speaker": "customer", "full_sentence": "The dessert looks good.", "blank_sentence": "The ______ looks good.", "answer": "dessert", "audio": "assets/audio/restaurant/lesson-07/spelling/sentence_706.wav"}
+      ]}
+    ]},
+    "roleplay": {
+      "roleplay_id": "restaurant_lesson_07_roleplay", "mode": "task_state_machine", "context": "The customer asks about menu choices and explains a dietary need.", "roles": {"ai": "restaurant waiter", "user": "customer"},
+      "tasks": ["task_701", "task_702", "task_703", "task_704"],
+      "task_rules": [
+        {"task_id": "task_701", "description": "询问今日特餐", "response_hint_zh": "请用英语询问今天的特餐。", "required_intents": ["ask_special"], "required_entities": [], "follow_up_prompt": "Would you like to hear today's special?", "simplified_prompt": "Ask about today's special.", "completion_conditions": {"match_mode": "any", "minimum_matches": 1}},
+        {"task_id": "task_702", "description": "请服务员推荐菜品", "response_hint_zh": "请用英语让服务员推荐一道菜。", "required_intents": ["ask_recommendation"], "required_entities": [], "follow_up_prompt": "Would you like a recommendation?", "simplified_prompt": "Ask me to recommend a dish.", "completion_conditions": {"match_mode": "any", "minimum_matches": 1}},
+        {"task_id": "task_703", "description": "说明过敏或饮食需求", "response_hint_zh": "请用英语说明一种过敏或饮食需求。", "required_intents": ["state_dietary_need"], "required_entities": ["dietary_need"], "follow_up_prompt": "Do you have any allergies or dietary needs?", "simplified_prompt": "Any allergy? Vegetarian?", "completion_conditions": {"match_mode": "any", "minimum_matches": 1}},
+        {"task_id": "task_704", "description": "选择符合需求的菜品", "response_hint_zh": "请用英语选择一道符合需求的菜。", "required_intents": ["choose_suitable_item"], "required_entities": ["food"], "follow_up_prompt": "Which suitable dish would you like?", "simplified_prompt": "Vegetarian dish or dessert?", "completion_conditions": {"match_mode": "any", "minimum_matches": 1}}
+      ],
+      "states": [
+        {"state_id": "state_701", "active_tasks": ["task_701", "task_702"], "prompt": "Here is the menu. What would you like to know?"},
+        {"state_id": "state_702", "active_tasks": ["task_703"], "prompt": "Do you have any allergies or dietary needs?"},
+        {"state_id": "state_703", "active_tasks": ["task_704"], "prompt": "We have a vegetarian pasta and a chocolate dessert. What would you like?"}
+      ],
+      "evaluation": {"answer_matching": "semantic", "result_types": ["task_completed", "partially_completed", "cannot_progress"], "separate_task_and_language_results": true, "allow_multiple_tasks_per_answer": true},
+      "retry_policy": {"task_retry_limit": 3, "third_failure_action": "skip_and_review"},
+      "completion_prompt": "Great. I have noted your menu choice and dietary need."
+    },
+    "summary": {"display_fields": ["lesson_status", "task_summary", "vocabulary_summary", "spelling_summary", "language_summary", "review_items", "recommended_action"]}
+  },
+  "completion_rules": {"task_count": 4, "fully_completed_when": "4/4", "passed_when": "3/4", "not_passed_when": "0-2/4", "interrupted_status": "interrupted", "skipped_tasks_need_review": true}
+}

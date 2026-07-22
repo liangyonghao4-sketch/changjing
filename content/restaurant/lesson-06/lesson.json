@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0",
+  "lesson_id": "lesson_0006",
+  "display": {"scene_name": "餐厅", "lesson_number": 2, "title": "预约、排队并处理没有空位"},
+  "task_objective": {
+    "task_objective": "Handle a restaurant reservation or waiting-list exchange before being seated.",
+    "task_list": [
+      {"task_id": "task_601", "description": "说明是否有预约"},
+      {"task_id": "task_602", "description": "提供预约姓名和人数"},
+      {"task_id": "task_603", "description": "听懂等位安排并作出回应"},
+      {"task_id": "task_604", "description": "确认可以入座"}
+    ],
+    "success_condition": "Evaluate completion by the four reservation and waiting tasks; exact wording is not mandatory."
+  },
+  "difficulty": {"level": "Lv1", "vocabulary_count": 7, "sentence_complexity": "simple", "dialogue_rounds": 3, "user_expression_level": "low", "tolerance_level": "high"},
+  "content": {
+    "scene": {
+      "scene_id": "restaurant_lesson_06",
+      "scene_name": "Reservation and waiting",
+      "description": "A host checks a reservation while customers wait near the restaurant entrance.",
+      "image_path": "assets/images/scenes/lesson-02-reservation.png",
+      "image_style": "warm_cartoon_lifestyle_illustration",
+      "image_ratio": "1672:941",
+      "hotspots": [
+        {"word": "reservation", "x": 14, "y": 18, "width": 49, "height": 72, "label_position": {"visible": true, "x": 38, "y": 4}},
+        {"word": "host", "x": 17, "y": 18, "width": 18, "height": 70, "label_position": {"visible": true, "x": 7, "y": 18}},
+        {"word": "queue", "x": 31, "y": 28, "width": 31, "height": 66, "label_position": {"visible": true, "x": 39, "y": 73}},
+        {"word": "list", "x": 20, "y": 42, "width": 14, "height": 17, "label_position": {"visible": true, "x": 16, "y": 42}},
+        {"word": "clock", "x": 84, "y": 7, "width": 14, "height": 31, "label_position": {"visible": true, "x": 74, "y": 7}},
+        {"word": "waiting area", "x": 69, "y": 49, "width": 30, "height": 45, "label_position": {"visible": true, "x": 76, "y": 61}},
+        {"word": "host stand", "x": 14, "y": 43, "width": 19, "height": 50, "label_position": {"visible": true, "x": 9, "y": 68}}
+      ],
+      "visible_words": ["reservation", "host", "queue", "list", "clock", "waiting area", "host stand"],
+      "related_tasks": ["task_601", "task_602", "task_603", "task_604"]
+    },
+    "vocabulary": [
+      {"vocab_id": "vocab_601", "word": "reservation", "translation": "预约", "part_of_speech": "noun", "presentation_stage": "scene", "learning_role": "task_language", "pronunciation": {"accent": "en-US", "ipa": "/ˌrez.ɚˈveɪ.ʃən/", "audio_path": "assets/audio/restaurant/lesson-06/vocabulary/reservation.wav"}, "related_phrases": ["I have a reservation."], "recognition_required": true, "spelling_required": true},
+      {"vocab_id": "vocab_602", "word": "host", "translation": "接待员", "part_of_speech": "noun", "presentation_stage": "scene", "learning_role": "scene_context", "pronunciation": {"accent": "en-US", "ipa": "/hoʊst/", "audio_path": "assets/audio/restaurant/lesson-06/vocabulary/host.wav"}, "related_phrases": ["The host checks the list."], "recognition_required": true, "spelling_required": true},
+      {"vocab_id": "vocab_603", "word": "queue", "translation": "队伍", "part_of_speech": "noun", "presentation_stage": "scene", "learning_role": "scene_context", "pronunciation": {"accent": "en-US", "ipa": "/kjuː/", "audio_path": "assets/audio/restaurant/lesson-06/vocabulary/queue.wav"}, "related_phrases": ["There is a short queue."], "recognition_required": true, "spelling_required": true},
+      {"vocab_id": "vocab_604", "word": "list", "translation": "名单", "part_of_speech": "noun", "presentation_stage": "scene", "learning_role": "task_language", "pronunciation": {"accent": "en-US", "ipa": "/lɪst/", "audio_path": "assets/audio/restaurant/lesson-06/vocabulary/list.wav"}, "related_phrases": ["My name is on the list."], "recognition_required": true, "spelling_required": true},
+      {"vocab_id": "vocab_605", "word": "clock", "translation": "时钟", "part_of_speech": "noun", "presentation_stage": "scene", "learning_role": "scene_context", "pronunciation": {"accent": "en-US", "ipa": "/klɑːk/", "audio_path": "assets/audio/restaurant/lesson-06/vocabulary/clock.wav"}, "related_phrases": ["Please check the clock."], "recognition_required": true, "spelling_required": true},
+      {"vocab_id": "vocab_606", "word": "waiting area", "translation": "等候区", "part_of_speech": "noun phrase", "presentation_stage": "scene", "learning_role": "task_language", "pronunciation": {"accent": "en-US", "ipa": "/ˈweɪ.t̬ɪŋ ˌer.i.ə/", "audio_path": "assets/audio/restaurant/lesson-06/vocabulary/waiting-area.wav"}, "related_phrases": ["Please wait in the waiting area."], "recognition_required": true, "spelling_required": true},
+      {"vocab_id": "vocab_607", "word": "host stand", "translation": "接待台", "part_of_speech": "noun phrase", "presentation_stage": "scene", "learning_role": "scene_context", "pronunciation": {"accent": "en-US", "ipa": "/hoʊst stænd/", "audio_path": "assets/audio/restaurant/lesson-06/vocabulary/host-stand.wav"}, "related_phrases": ["Please go to the host stand."], "recognition_required": true, "spelling_required": true}
+    ],
+    "recognition": {"mode": "listen_and_choose_word", "target_vocab_ids": ["vocab_601", "vocab_602", "vocab_603", "vocab_604", "vocab_605", "vocab_606", "vocab_607"], "distractor_words": ["ticket", "window", "kitchen", "cash", "spoon", "coffee", "receipt", "school", "driver", "hotel", "plate", "menu"], "options_per_question": 4, "retry_wrong_words_once": true, "second_wrong_action": "needs_review"},
+    "spelling": {
+      "mode": "dialogue_cloze", "attempt_limit": 3, "option_provided": false, "case_sensitive": false,
+      "dialogues": [
+        {"dialogue_id": "dialogue_601", "title": "Checking a reservation", "items": [
+          {"sentence_id": "sentence_601", "speaker": "customer", "full_sentence": "I have a reservation.", "blank_sentence": "I have a ______.", "answer": "reservation", "audio": "assets/audio/restaurant/lesson-06/spelling/sentence_601.wav"},
+          {"sentence_id": "sentence_602", "speaker": "narration", "full_sentence": "The host checks the list.", "blank_sentence": "The ______ checks the list.", "answer": "host", "audio": "assets/audio/restaurant/lesson-06/spelling/sentence_602.wav"},
+          {"sentence_id": "sentence_603", "speaker": "narration", "full_sentence": "There is a short queue.", "blank_sentence": "There is a short ______.", "answer": "queue", "audio": "assets/audio/restaurant/lesson-06/spelling/sentence_603.wav"},
+          {"sentence_id": "sentence_604", "speaker": "customer", "full_sentence": "My name is on the list.", "blank_sentence": "My name is on the ______.", "answer": "list", "audio": "assets/audio/restaurant/lesson-06/spelling/sentence_604.wav"}
+        ]},
+        {"dialogue_id": "dialogue_602", "title": "Waiting for a table", "items": [
+          {"sentence_id": "sentence_605", "speaker": "narration", "full_sentence": "The clock shows seven.", "blank_sentence": "The ______ shows seven.", "answer": "clock", "audio": "assets/audio/restaurant/lesson-06/spelling/sentence_605.wav"},
+          {"sentence_id": "sentence_606", "speaker": "host", "full_sentence": "Please wait in the waiting area.", "blank_sentence": "Please wait in the ______.", "answer": "waiting area", "audio": "assets/audio/restaurant/lesson-06/spelling/sentence_606.wav"},
+          {"sentence_id": "sentence_607", "speaker": "narration", "full_sentence": "The customer returns to the host stand.", "blank_sentence": "The customer returns to the ______.", "answer": "host stand", "audio": "assets/audio/restaurant/lesson-06/spelling/sentence_607.wav"}
+        ]}
+      ]
+    },
+    "roleplay": {
+      "roleplay_id": "restaurant_lesson_06_roleplay", "mode": "task_state_machine", "context": "The customer checks a reservation and waits for a table.", "roles": {"ai": "restaurant host", "user": "customer"},
+      "tasks": ["task_601", "task_602", "task_603", "task_604"],
+      "task_rules": [
+        {"task_id": "task_601", "description": "说明是否有预约", "response_hint_zh": "请用英语说明你是否有预约。", "required_intents": ["state_reservation_status"], "required_entities": ["reservation_status"], "follow_up_prompt": "Do you have a reservation?", "simplified_prompt": "Reservation or walk-in?", "completion_conditions": {"match_mode": "any", "minimum_matches": 1}},
+        {"task_id": "task_602", "description": "提供预约姓名和人数", "response_hint_zh": "请用英语提供预约姓名和用餐人数。", "required_intents": ["provide_reservation_details"], "required_entities": ["name", "people"], "follow_up_prompt": "What name is the reservation under, and how many people?", "simplified_prompt": "Your name and party size?", "completion_conditions": {"match_mode": "any", "minimum_matches": 1}},
+        {"task_id": "task_603", "description": "听懂等位安排并作出回应", "response_hint_zh": "请用英语表示接受或询问等候安排。", "required_intents": ["accept_waiting_arrangement"], "required_entities": [], "follow_up_prompt": "The wait is about ten minutes. Is that okay?", "simplified_prompt": "Wait ten minutes, okay?", "completion_conditions": {"match_mode": "any", "minimum_matches": 1}},
+        {"task_id": "task_604", "description": "确认可以入座", "response_hint_zh": "请用英语确认你已经准备好跟随接待员入座。", "required_intents": ["acknowledge_table_ready"], "required_entities": [], "follow_up_prompt": "Your table is ready. Shall we go?", "simplified_prompt": "Table ready. Okay?", "completion_conditions": {"match_mode": "any", "minimum_matches": 1}}
+      ],
+      "states": [
+        {"state_id": "state_601", "active_tasks": ["task_601", "task_602"], "prompt": "Welcome. Do you have a reservation?"},
+        {"state_id": "state_602", "active_tasks": ["task_603"], "prompt": "The wait is about ten minutes. Is that okay?"},
+        {"state_id": "state_603", "active_tasks": ["task_604"], "prompt": "Your table is ready. Please follow me."}
+      ],
+      "evaluation": {"answer_matching": "semantic", "result_types": ["task_completed", "partially_completed", "cannot_progress"], "separate_task_and_language_results": true, "allow_multiple_tasks_per_answer": true},
+      "retry_policy": {"task_retry_limit": 3, "third_failure_action": "skip_and_review"},
+      "completion_prompt": "Thank you. Your table is ready."
+    },
+    "summary": {"display_fields": ["lesson_status", "task_summary", "vocabulary_summary", "spelling_summary", "language_summary", "review_items", "recommended_action"]}
+  },
+  "completion_rules": {"task_count": 4, "fully_completed_when": "4/4", "passed_when": "3/4", "not_passed_when": "0-2/4", "interrupted_status": "interrupted", "skipped_tasks_need_review": true}
+}

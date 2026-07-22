@@ -1,0 +1,107 @@
+{
+  "schema_version": "1.0",
+  "lesson_id": "lesson_0003",
+  "display": {
+    "scene_name": "餐厅",
+    "lesson_number": 6,
+    "title": "修改点餐要求，表达额外需求"
+  },
+  "task_objective": {
+    "task_objective": "Modify a restaurant order by removing an ingredient, adding an extra item, replacing a side, and confirming the changes.",
+    "task_list": [
+      {"task_id": "task_301", "description": "去掉洋葱"},
+      {"task_id": "task_302", "description": "加一份酱汁"},
+      {"task_id": "task_303", "description": "将薯条换成沙拉"},
+      {"task_id": "task_304", "description": "确认修改"}
+    ],
+    "success_condition": "Evaluate completion by the four order-modification tasks; exact wording and optional politeness expressions are not mandatory."
+  },
+  "difficulty": {
+    "level": "Lv2",
+    "vocabulary_count": 7,
+    "sentence_complexity": "simple_interaction",
+    "dialogue_rounds": 3,
+    "user_expression_level": "medium",
+    "tolerance_level": "high"
+  },
+  "content": {
+    "scene": {
+      "scene_id": "restaurant_lesson_03",
+      "scene_name": "Modifying an order",
+      "description": "A customer asks a waiter to remove, add, and replace parts of a restaurant order.",
+      "image_path": "assets/images/scenes/lesson-03-modifications.png",
+      "image_style": "warm_cartoon_lifestyle_illustration",
+      "image_ratio": "1672:941",
+      "hotspots": [
+        {"word": "onion", "x": 17, "y": 78, "width": 17, "height": 15, "label_position": {"visible": true, "x": 5, "y": 69}},
+        {"word": "sauce", "x": 34, "y": 79, "width": 7, "height": 12, "label_position": {"visible": true, "x": 31, "y": 67}},
+        {"word": "salad", "x": 31, "y": 65, "width": 15, "height": 15, "label_position": {"visible": true, "x": 26, "y": 50}},
+        {"word": "fries", "x": 72, "y": 67, "width": 15, "height": 18, "label_position": {"visible": true, "x": 80, "y": 55}},
+        {"word": "cheese", "x": 66, "y": 82, "width": 13, "height": 14, "label_position": {"visible": true, "x": 76, "y": 82}},
+        {"word": "plate", "x": 43, "y": 75, "width": 20, "height": 17, "label_position": {"visible": true, "x": 46, "y": 60}},
+        {"word": "fork", "x": 61, "y": 75, "width": 6, "height": 20, "label_position": {"visible": true, "x": 61, "y": 57}}
+      ],
+      "visible_words": ["onion", "sauce", "salad", "fries", "cheese", "plate", "fork"],
+      "related_tasks": ["task_301", "task_302", "task_303", "task_304"]
+    },
+    "vocabulary": [
+      {"vocab_id": "vocab_301", "word": "onion", "translation": "洋葱", "part_of_speech": "noun", "presentation_stage": "scene", "learning_role": "task_language", "pronunciation": {"accent": "en-US", "ipa": "/ˈʌn.jən/"}, "related_phrases": ["No onion, please."], "recognition_required": true, "spelling_required": true},
+      {"vocab_id": "vocab_302", "word": "sauce", "translation": "酱汁", "part_of_speech": "noun", "presentation_stage": "scene", "learning_role": "task_language", "pronunciation": {"accent": "en-US", "ipa": "/sɔːs/"}, "related_phrases": ["Extra sauce, please."], "recognition_required": true, "spelling_required": true},
+      {"vocab_id": "vocab_303", "word": "salad", "translation": "沙拉", "part_of_speech": "noun", "presentation_stage": "scene", "learning_role": "task_language", "pronunciation": {"accent": "en-US", "ipa": "/ˈsæl.əd/"}, "related_phrases": ["Can I have salad instead?"], "recognition_required": true, "spelling_required": true},
+      {"vocab_id": "vocab_304", "word": "fries", "translation": "薯条", "part_of_speech": "noun", "presentation_stage": "scene", "learning_role": "task_language", "pronunciation": {"accent": "en-US", "ipa": "/fraɪz/"}, "related_phrases": ["No fries, please."], "recognition_required": true, "spelling_required": true},
+      {"vocab_id": "vocab_305", "word": "cheese", "translation": "奶酪", "part_of_speech": "noun", "presentation_stage": "scene", "learning_role": "scene_context", "pronunciation": {"accent": "en-US", "ipa": "/tʃiːz/"}, "related_phrases": ["Add cheese, please."], "recognition_required": true, "spelling_required": true},
+      {"vocab_id": "vocab_306", "word": "plate", "translation": "餐盘", "part_of_speech": "noun", "presentation_stage": "scene", "learning_role": "scene_context", "pronunciation": {"accent": "en-US", "ipa": "/pleɪt/"}, "related_phrases": ["This plate is mine."], "recognition_required": true, "spelling_required": true},
+      {"vocab_id": "vocab_307", "word": "fork", "translation": "餐叉", "part_of_speech": "noun", "presentation_stage": "scene", "learning_role": "scene_context", "pronunciation": {"accent": "en-US", "ipa": "/fɔːrk/"}, "related_phrases": ["Could I have a fork?"], "recognition_required": true, "spelling_required": true}
+    ],
+    "recognition": {
+      "mode": "listen_and_choose_word",
+      "target_vocab_ids": ["vocab_301", "vocab_302", "vocab_303", "vocab_304", "vocab_305", "vocab_306", "vocab_307"],
+      "distractor_words": ["hotel", "phone", "ticket", "school", "window", "garden", "coffee", "banana", "kitchen", "chef", "bill", "receipt"],
+      "options_per_question": 4,
+      "retry_wrong_words_once": true,
+      "second_wrong_action": "needs_review"
+    },
+    "spelling": {
+      "mode": "dialogue_cloze",
+      "attempt_limit": 3,
+      "option_provided": false,
+      "case_sensitive": false,
+      "dialogues": [
+        {"dialogue_id": "dialogue_301", "title": "Removing and adding items", "items": [
+          {"sentence_id": "sentence_301", "speaker": "customer", "full_sentence": "No onion, please.", "blank_sentence": "No ______, please.", "answer": "onion"},
+          {"sentence_id": "sentence_302", "speaker": "customer", "full_sentence": "Extra sauce, please.", "blank_sentence": "Extra ______, please.", "answer": "sauce"},
+          {"sentence_id": "sentence_303", "speaker": "customer", "full_sentence": "Can I have salad instead?", "blank_sentence": "Can I have ______ instead?", "answer": "salad"},
+          {"sentence_id": "sentence_304", "speaker": "waiter", "full_sentence": "Would you like fries?", "blank_sentence": "Would you like ______?", "answer": "fries"}
+        ]},
+        {"dialogue_id": "dialogue_302", "title": "Confirming the changes", "items": [
+          {"sentence_id": "sentence_305", "speaker": "customer", "full_sentence": "Please add cheese.", "blank_sentence": "Please add ______.", "answer": "cheese"},
+          {"sentence_id": "sentence_306", "speaker": "waiter", "full_sentence": "I will change the plate.", "blank_sentence": "I will change the ______.", "answer": "plate"},
+          {"sentence_id": "sentence_307", "speaker": "customer", "full_sentence": "Could I have a fork?", "blank_sentence": "Could I have a ______?", "answer": "fork"}
+        ]}
+      ]
+    },
+    "roleplay": {
+      "roleplay_id": "restaurant_lesson_03_roleplay",
+      "mode": "task_state_machine",
+      "context": "The customer modifies a restaurant order with the waiter.",
+      "roles": {"ai": "restaurant waiter", "user": "customer"},
+      "tasks": ["task_301", "task_302", "task_303", "task_304"],
+      "task_rules": [
+        {"task_id": "task_301", "description": "去掉洋葱", "response_hint_zh": "请用英语说明不要洋葱。", "required_intents": ["remove_ingredient"], "required_entities": ["removed_item"], "follow_up_prompt": "Is there anything you do not want?", "simplified_prompt": "No onion?", "completion_conditions": {"match_mode": "any", "minimum_matches": 1}},
+        {"task_id": "task_302", "description": "加一份酱汁", "response_hint_zh": "请用英语请求额外酱汁。", "required_intents": ["add_extra"], "required_entities": ["extra_item"], "follow_up_prompt": "Would you like anything extra?", "simplified_prompt": "Extra sauce?", "completion_conditions": {"match_mode": "any", "minimum_matches": 1}},
+        {"task_id": "task_303", "description": "将薯条换成沙拉", "response_hint_zh": "请用英语把薯条换成沙拉。", "required_intents": ["replace_side"], "required_entities": ["replacement_item"], "follow_up_prompt": "Would you like to change the fries?", "simplified_prompt": "Fries or salad?", "completion_conditions": {"match_mode": "any", "minimum_matches": 1}},
+        {"task_id": "task_304", "description": "确认修改", "response_hint_zh": "请用英语确认这些修改正确。", "required_intents": ["confirm_modification"], "required_entities": [], "follow_up_prompt": "Are these changes correct?", "simplified_prompt": "Is that correct?", "completion_conditions": {"match_mode": "any", "minimum_matches": 1}}
+      ],
+      "states": [
+        {"state_id": "state_301", "active_tasks": ["task_301", "task_302"], "prompt": "Would you like fries with your chicken? Anything else?"},
+        {"state_id": "state_302", "active_tasks": ["task_303"], "prompt": "Would you like to keep the fries?"},
+        {"state_id": "state_303", "active_tasks": ["task_304"], "prompt": "No onion, extra sauce, and salad instead of fries. Is that correct?"}
+      ],
+      "evaluation": {"answer_matching": "semantic", "result_types": ["task_completed", "partially_completed", "cannot_progress"], "separate_task_and_language_results": true, "allow_multiple_tasks_per_answer": true},
+      "retry_policy": {"task_retry_limit": 3, "third_failure_action": "skip_and_review"},
+      "completion_prompt": "Great. I have updated your order."
+    },
+    "summary": {"display_fields": ["lesson_status", "task_summary", "vocabulary_summary", "spelling_summary", "language_summary", "review_items", "recommended_action"]}
+  },
+  "completion_rules": {"task_count": 4, "fully_completed_when": "4/4", "passed_when": "3/4", "not_passed_when": "0-2/4", "interrupted_status": "interrupted", "skipped_tasks_need_review": true}
+}

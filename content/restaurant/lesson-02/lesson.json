@@ -1,0 +1,151 @@
+{
+  "schema_version": "1.0",
+  "lesson_id": "lesson_0002",
+  "display": {
+    "scene_name": "餐厅",
+    "lesson_number": 4,
+    "title": "选择食物和饮料，完成点餐"
+  },
+  "task_objective": {
+    "task_objective": "Complete a basic restaurant order by choosing food and a drink and confirming the order.",
+    "task_list": [
+      {"task_id": "task_201", "description": "说明已经准备好点餐"},
+      {"task_id": "task_202", "description": "选择食物"},
+      {"task_id": "task_203", "description": "选择饮料"},
+      {"task_id": "task_204", "description": "确认订单"}
+    ],
+    "success_condition": "Evaluate completion by the four core ordering tasks; exact wording and optional politeness expressions are not mandatory."
+  },
+  "difficulty": {
+    "level": "Lv1",
+    "vocabulary_count": 7,
+    "sentence_complexity": "simple",
+    "dialogue_rounds": 3,
+    "user_expression_level": "low",
+    "tolerance_level": "high"
+  },
+  "content": {
+    "scene": {
+      "scene_id": "restaurant_lesson_02",
+      "scene_name": "Ordering food and drinks",
+      "description": "A customer orders food and a drink from a waiter in a warm restaurant.",
+      "image_path": "assets/images/scenes/lesson-02-ordering.png",
+      "image_style": "warm_cartoon_lifestyle_illustration",
+      "image_ratio": "1672:941",
+      "hotspots": [
+        {"word": "order", "x": 28, "y": 35, "width": 11, "height": 18, "label_position": {"visible": true, "x": 10, "y": 9}},
+        {"word": "meal", "x": 31, "y": 54, "width": 36, "height": 38, "label_position": {"visible": true, "x": 40, "y": 8}},
+        {"word": "soup", "x": 36, "y": 55, "width": 12, "height": 16, "label_position": {"visible": true, "x": 27, "y": 43}},
+        {"word": "chicken", "x": 47, "y": 62, "width": 15, "height": 18, "label_position": {"visible": true, "x": 52, "y": 48}},
+        {"word": "rice", "x": 32, "y": 69, "width": 12, "height": 16, "label_position": {"visible": true, "x": 23, "y": 76}},
+        {"word": "water", "x": 42, "y": 70, "width": 7, "height": 20, "label_position": {"visible": true, "x": 42, "y": 77}},
+        {"word": "juice", "x": 61, "y": 68, "width": 7, "height": 20, "label_position": {"visible": true, "x": 66, "y": 76}}
+      ],
+      "visible_words": ["order", "meal", "soup", "chicken", "rice", "water", "juice"],
+      "related_tasks": ["task_201", "task_202", "task_203", "task_204"]
+    },
+    "vocabulary": [
+      {"vocab_id": "vocab_201", "word": "order", "translation": "点餐；订单", "part_of_speech": "verb / noun", "presentation_stage": "scene", "learning_role": "task_language", "pronunciation": {"accent": "en-US", "ipa": "/ˈɔːr.dɚ/", "audio_path": "assets/audio/restaurant/lesson-02/vocabulary/order.wav"}, "related_phrases": ["Are you ready to order?"], "recognition_required": true, "spelling_required": true},
+      {"vocab_id": "vocab_202", "word": "meal", "translation": "餐食", "part_of_speech": "noun", "presentation_stage": "scene", "learning_role": "scene_context", "pronunciation": {"accent": "en-US", "ipa": "/miːl/", "audio_path": "assets/audio/restaurant/lesson-02/vocabulary/meal.wav"}, "related_phrases": ["I would like a meal."], "recognition_required": true, "spelling_required": true},
+      {"vocab_id": "vocab_203", "word": "soup", "translation": "汤", "part_of_speech": "noun", "presentation_stage": "scene", "learning_role": "task_language", "pronunciation": {"accent": "en-US", "ipa": "/suːp/", "audio_path": "assets/audio/restaurant/lesson-02/vocabulary/soup.wav"}, "related_phrases": ["Soup to start, please."], "recognition_required": true, "spelling_required": true},
+      {"vocab_id": "vocab_204", "word": "chicken", "translation": "鸡肉", "part_of_speech": "noun", "presentation_stage": "scene", "learning_role": "task_language", "pronunciation": {"accent": "en-US", "ipa": "/ˈtʃɪk.ɪn/", "audio_path": "assets/audio/restaurant/lesson-02/vocabulary/chicken.wav"}, "related_phrases": ["Chicken for the main dish, please."], "recognition_required": true, "spelling_required": true},
+      {"vocab_id": "vocab_205", "word": "rice", "translation": "米饭", "part_of_speech": "noun", "presentation_stage": "scene", "learning_role": "task_language", "pronunciation": {"accent": "en-US", "ipa": "/raɪs/", "audio_path": "assets/audio/restaurant/lesson-02/vocabulary/rice.wav"}, "related_phrases": ["Rice with that, please."], "recognition_required": true, "spelling_required": true},
+      {"vocab_id": "vocab_206", "word": "water", "translation": "水", "part_of_speech": "noun", "presentation_stage": "scene", "learning_role": "task_language", "pronunciation": {"accent": "en-US", "ipa": "/ˈwɑː.t̬ɚ/", "audio_path": "assets/audio/restaurant/lesson-02/vocabulary/water.wav"}, "related_phrases": ["Would you like water?"], "recognition_required": true, "spelling_required": true},
+      {"vocab_id": "vocab_207", "word": "juice", "translation": "果汁", "part_of_speech": "noun", "presentation_stage": "scene", "learning_role": "task_language", "pronunciation": {"accent": "en-US", "ipa": "/dʒuːs/", "audio_path": "assets/audio/restaurant/lesson-02/vocabulary/juice.wav"}, "related_phrases": ["Juice, please."], "recognition_required": true, "spelling_required": true}
+    ],
+    "recognition": {
+      "mode": "listen_and_choose_word",
+      "target_vocab_ids": ["vocab_201", "vocab_202", "vocab_203", "vocab_204", "vocab_205", "vocab_206", "vocab_207"],
+      "distractor_words": ["bread", "coffee", "tea", "milk", "apple", "banana", "plate", "fork", "spoon", "kitchen", "chef", "bill"],
+      "options_per_question": 4,
+      "retry_wrong_words_once": true,
+      "second_wrong_action": "needs_review"
+    },
+    "spelling": {
+      "mode": "dialogue_cloze",
+      "attempt_limit": 3,
+      "option_provided": false,
+      "case_sensitive": false,
+      "dialogues": [
+        {
+          "dialogue_id": "dialogue_201",
+          "title": "Starting the order",
+          "items": [
+            {"sentence_id": "sentence_201", "speaker": "waiter", "full_sentence": "Are you ready to order?", "blank_sentence": "Are you ready to ______?", "answer": "order", "audio": "assets/audio/restaurant/lesson-02/spelling/sentence_201.wav"},
+            {"sentence_id": "sentence_202", "speaker": "customer", "full_sentence": "I would like a meal.", "blank_sentence": "I would like a ______.", "answer": "meal", "audio": "assets/audio/restaurant/lesson-02/spelling/sentence_202.wav"},
+            {"sentence_id": "sentence_203", "speaker": "customer", "full_sentence": "Soup to start, please.", "blank_sentence": "______ to start, please.", "answer": "soup", "audio": "assets/audio/restaurant/lesson-02/spelling/sentence_203.wav"}
+          ]
+        },
+        {
+          "dialogue_id": "dialogue_202",
+          "title": "Choosing food and drinks",
+          "items": [
+            {"sentence_id": "sentence_204", "speaker": "customer", "full_sentence": "Chicken for the main dish, please.", "blank_sentence": "______ for the main dish, please.", "answer": "chicken", "audio": "assets/audio/restaurant/lesson-02/spelling/sentence_204.wav"},
+            {"sentence_id": "sentence_205", "speaker": "customer", "full_sentence": "Rice with that, please.", "blank_sentence": "______ with that, please.", "answer": "rice", "audio": "assets/audio/restaurant/lesson-02/spelling/sentence_205.wav"},
+            {"sentence_id": "sentence_206", "speaker": "waiter", "full_sentence": "Would you like water with your meal?", "blank_sentence": "Would you like ______ with your meal?", "answer": "water", "audio": "assets/audio/restaurant/lesson-02/spelling/sentence_206.wav"},
+            {"sentence_id": "sentence_207", "speaker": "customer", "full_sentence": "No, juice, please.", "blank_sentence": "No, ______, please.", "answer": "juice", "audio": "assets/audio/restaurant/lesson-02/spelling/sentence_207.wav"}
+          ]
+        }
+      ]
+    },
+    "roleplay": {
+      "roleplay_id": "restaurant_lesson_02_roleplay",
+      "mode": "task_state_machine",
+      "context": "The customer is seated and orders food and a drink from the waiter.",
+      "roles": {"ai": "restaurant waiter", "user": "customer"},
+      "tasks": ["task_201", "task_202", "task_203", "task_204"],
+      "task_rules": [
+        {
+          "task_id": "task_201",
+          "description": "说明已经准备好点餐",
+          "response_hint_zh": "请用英语说明你已经准备好点餐。",
+          "required_intents": ["ready_to_order"],
+          "required_entities": [],
+          "follow_up_prompt": "Are you ready to order?",
+          "simplified_prompt": "Ready to order?",
+          "completion_conditions": {"match_mode": "any", "minimum_matches": 1}
+        },
+        {
+          "task_id": "task_202",
+          "description": "选择食物",
+          "response_hint_zh": "请用英语选择一种食物，例如汤、鸡肉或米饭。",
+          "required_intents": ["order_food"],
+          "required_entities": ["food"],
+          "follow_up_prompt": "What would you like to eat?",
+          "simplified_prompt": "Soup, chicken, or rice?",
+          "completion_conditions": {"match_mode": "any", "minimum_matches": 1}
+        },
+        {
+          "task_id": "task_203",
+          "description": "选择饮料",
+          "response_hint_zh": "请用英语选择一种饮料，例如水或果汁。",
+          "required_intents": ["order_drink"],
+          "required_entities": ["drink"],
+          "follow_up_prompt": "What would you like to drink?",
+          "simplified_prompt": "Water or juice?",
+          "completion_conditions": {"match_mode": "any", "minimum_matches": 1}
+        },
+        {
+          "task_id": "task_204",
+          "description": "确认订单",
+          "response_hint_zh": "请用英语确认服务员复述的订单是否正确。",
+          "required_intents": ["confirm_order"],
+          "required_entities": [],
+          "follow_up_prompt": "Is this order correct?",
+          "simplified_prompt": "Is that correct?",
+          "completion_conditions": {"match_mode": "any", "minimum_matches": 1}
+        }
+      ],
+      "states": [
+        {"state_id": "state_201", "active_tasks": ["task_201", "task_202"], "prompt": "Hello. Are you ready to order? What would you like to eat?"},
+        {"state_id": "state_202", "active_tasks": ["task_203"], "prompt": "What would you like to drink?"},
+        {"state_id": "state_203", "active_tasks": ["task_204"], "prompt": "Let me confirm your order. Is that correct?"}
+      ],
+      "evaluation": {"answer_matching": "semantic", "result_types": ["task_completed", "partially_completed", "cannot_progress"], "separate_task_and_language_results": true, "allow_multiple_tasks_per_answer": true},
+      "retry_policy": {"task_retry_limit": 3, "third_failure_action": "skip_and_review"},
+      "completion_prompt": "Thank you. Your order is confirmed."
+    },
+    "summary": {"display_fields": ["lesson_status", "task_summary", "vocabulary_summary", "spelling_summary", "language_summary", "review_items", "recommended_action"]}
+  },
+  "completion_rules": {"task_count": 4, "fully_completed_when": "4/4", "passed_when": "3/4", "not_passed_when": "0-2/4", "interrupted_status": "interrupted", "skipped_tasks_need_review": true}
+}
