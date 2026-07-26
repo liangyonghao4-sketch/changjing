@@ -15,15 +15,15 @@
 
 /** @typedef {{mode: string, target_vocab_ids: string[], distractor_words: string[], options_per_question: number, retry_wrong_words_once: boolean, second_wrong_action: string}} Recognition */
 
-/** @typedef {{sentence_id: string, speaker: string, full_sentence: string, blank_sentence: string, answer: string, audio?: string|null}} SpellingItem */
+/** @typedef {{sentence_id: string, speaker: string, full_sentence: string, blank_sentence: string, answer: string, required?: boolean, audio?: string|null}} SpellingItem */
 
 /** @typedef {{dialogue_id: string, title: string, items: SpellingItem[]}} SpellingDialogue */
 
 /** @typedef {{mode: string, attempt_limit: number, option_provided: boolean, case_sensitive: boolean, dialogues: SpellingDialogue[]}} Spelling */
 
-/** @typedef {{task_id: string, description: string, response_hint_zh?: string, required_intents: string[], required_entities: string[], follow_up_prompt?: string, simplified_prompt?: string, completion_conditions: {match_mode: 'any', minimum_matches: number}} RoleplayTaskRule */
+/** @typedef {{task_id: string, description: string, response_hint_zh?: string, short_hint_zh?: string, required_intents: string[], required_entities: string[], follow_up_prompt?: string, simplified_prompt?: string, completion_conditions: {match_mode: 'any', minimum_matches: number}} RoleplayTaskRule */
 
-/** @typedef {{roleplay_id: string, mode: string, context: string, roles: object, tasks: string[], task_rules: RoleplayTaskRule[], states: Array<object>, evaluation: object, retry_policy: object, completion_prompt?: string}} Roleplay */
+/** @typedef {{roleplay_id: string, mode: string, context: string, hint_policy?: object, communication_strategies?: Array<object>, scenario_variables?: object, roles: object, tasks: string[], task_rules: RoleplayTaskRule[], states: Array<object>, evaluation: object, retry_policy: object, completion_prompt?: string}} Roleplay */
 
 /** @typedef {{display_fields: string[]}} Summary */
 

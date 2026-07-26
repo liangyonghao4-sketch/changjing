@@ -7,7 +7,7 @@ Roleplay（AI 场景对话）用于让用户在真实生活场景中使用自然
 Restaurant Lesson 1 中，用户扮演顾客，AI 扮演餐厅服务员。用户需要完成：
 
 1. 说明用餐人数。
-2. 请求餐桌或座位。
+2. 请求餐桌，并按本次情境表达座位偏好。
 3. 听懂入座安排并作出合理回应。
 4. 接过菜单并作出合理回应。
 
@@ -52,7 +52,7 @@ Task State Machine 判断任务状态
 ### 1. AI 负责
 
 - 识别用户表达的语义和意图。
-- 提取完成任务需要的信息，例如用餐人数、请求餐桌或座位的意图。
+- 提取完成任务需要的信息，例如用餐人数、请求餐桌的意图和座位偏好。
 - 分析发音、语法、用词和表达自然度。
 - 提供不打断现实交流的语言反馈。
 - 当表达无法理解时，建议更简单、更明确的自然追问方式。
@@ -86,15 +86,25 @@ Restaurant Lesson 1 从 `lesson.json → content.roleplay` 读取：
 
 状态机不得由页面或 AI 临时改写。
 
+### 1.1 真实场景增强字段
+
+第一、第二期新增字段遵守《真实生活场景课程设计规范》：
+
+- `hint_policy`：根据该课程已完成次数确定 `full` 或 `reduced` 提示，并写入 attempt。
+- `communication_strategies`：支持请求重复和请求放慢；触发后不增加任务尝试次数。
+- `scenario_variables`：新 attempt 随机选择并持久化；页面显示本次情境，AI 请求携带相同变量。
+
+刷新或中断恢复不得重新抽取变量或改变提示等级。
+
 ### 2. 正确完成
 
 当 AI Service 返回的语义和实体满足当前活动任务时，Task State Machine 标记对应任务完成并转移状态。
 
 一个回答可以同时完成多个任务。例如：
 
-> A table for one, please.
+> A table for one by the window, please.
 
-该回答同时包含人数和请求座位意图，可以完成 `task_001` 与 `task_002`。
+该回答同时包含人数、请求餐桌意图和窗边偏好，可以完成 `task_001` 与 `task_002`。
 
 ### 3. 可接受表达
 
@@ -110,7 +120,7 @@ Restaurant Lesson 1 从 `lesson.json → content.roleplay` 读取：
 
 - `One, please.`
 - `Just one.`
-- `A table for one, please.`
+- `A table for one by the window, please.`
 - `There are two of us.`
 
 如果回答只完成部分任务，例如 `One, please.` 只说明人数，则结果为 `partially_completed`。系统保留已经完成的信息，只追问尚未完成的座位请求，不要求用户重复人数。
@@ -157,8 +167,9 @@ AI：
 
 活动任务：`task_001`、`task_002`。
 
-- 同时表达人数和座位请求：两个任务完成。
-- 只表达人数：`task_001` 完成，`task_002` 保持待完成，只追问座位需求。
+- 同时表达人数、餐桌请求和座位偏好：两个任务完成。
+- 只表达人数：`task_001` 完成，`task_002` 保持待完成，只追问餐桌与座位偏好。
+- 只请求餐桌但没有表达本次情境的座位偏好：`task_002` 保持待完成，AI 继续追问 `Window or any seat?`。
 - 只说 `Hello.`：不是语言错误，但没有完成当前核心任务；AI 自然回应后再次询问人数。
 
 ### state_002：入座回应

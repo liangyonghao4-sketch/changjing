@@ -29,7 +29,7 @@
       "scene_id": "restaurant_lesson_03",
       "scene_name": "Modifying an order",
       "description": "A customer asks a waiter to remove, add, and replace parts of a restaurant order.",
-      "image_path": "assets/images/scenes/lesson-03-modifications.png",
+      "image_path": "assets/images/scenes/lesson-03-modifications.webp",
       "image_style": "warm_cartoon_lifestyle_illustration",
       "image_ratio": "1672:941",
       "hotspots": [

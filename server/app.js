@@ -1,6 +1,7 @@
 import express from 'express'
 
 import { createAiAnalyzeRouter } from './routes/aiAnalyzeRoute.js'
+import { getAiBackendReadiness } from './services/aiAnalysisService.js'
 
 export function createApp(options = {}) {
   const app = express()
@@ -8,7 +9,11 @@ export function createApp(options = {}) {
   app.disable('x-powered-by')
   app.use(express.json({ limit: '32kb' }))
   app.get('/api/health', (request, response) => {
-    response.json({ status: 'ok', service: 'ai-analysis' })
+    response.json({
+      status: 'ok',
+      service: 'ai-analysis',
+      backend: getAiBackendReadiness(),
+    })
   })
   app.use('/api/ai', createAiAnalyzeRouter(options))
 

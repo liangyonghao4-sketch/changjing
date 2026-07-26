@@ -65,6 +65,12 @@ export function parseRoleplayAnalysisContext(context, activeTasks) {
 
   return {
     scenario,
+    scenario_variables: isPlainObject(parsed?.scenario_variables)
+      ? parsed.scenario_variables
+      : {},
+    communication_strategies: Array.isArray(parsed?.communication_strategies)
+      ? parsed.communication_strategies
+      : [],
     active_task_rules: activeTaskRules,
     allowed_intents: uniqueStrings(activeTaskRules.flatMap((rule) => rule.required_intents)),
     allowed_entities: uniqueStrings(activeTaskRules.flatMap((rule) => rule.required_entities)),
@@ -155,6 +161,8 @@ export function createRoleplayModelInput(request, analysisContext) {
     current_state: request.current_state,
     active_tasks: request.active_tasks,
     scenario: analysisContext.scenario,
+    scenario_variables: analysisContext.scenario_variables,
+    communication_strategies: analysisContext.communication_strategies,
     active_task_rules: analysisContext.active_task_rules,
     allowed_intents: analysisContext.allowed_intents,
     allowed_entities: analysisContext.allowed_entities,

@@ -63,7 +63,7 @@ export async function loadLesson(lessonId = DEFAULT_LESSON_ID) {
   const lessonPath = LESSON_PATHS[lessonId]
   if (!lessonPath) throw new Error(`Unknown lesson_id: ${lessonId}`)
 
-  const response = await fetch(lessonPath)
+  const response = await fetch(lessonPath, { cache: 'no-cache' })
 
   if (!response.ok) {
     throw new Error(`Unable to load lesson data: ${response.status}`)

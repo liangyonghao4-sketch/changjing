@@ -8,6 +8,7 @@
 |---|---|---|
 | 主产品规格 | [`docs/产品规格/AI英语学习引擎产品规格.md`](docs/产品规格/AI英语学习引擎产品规格.md) | 定义产品定位、用户、等级体系、课程模型、统一流程和 V1.0 范围。 |
 | 课程系统规格 | [`docs/产品规格/课程系统规格.md`](docs/产品规格/课程系统规格.md) | 定义 Lesson 基础字段、现实任务目标、六大课程模块、Scene 热点与标签定位、AI 判断和任务状态机原则。 |
+| 真实生活场景课程设计规范 | [`docs/产品规格/真实生活场景课程设计规范.md`](docs/产品规格/真实生活场景课程设计规范.md) | 定义任务驱动、场景变量、提示递减、选择性拼写、澄清策略、三期路线和验收标准；第一、第二期已在 Lesson 1 试点。 |
 | Recognition 模块设计 | [`docs/产品规格/Recognition模块设计.md`](docs/产品规格/Recognition模块设计.md) | 定义认词训练的目标、用户流程、课程数据输入、题目随机、错误复测、技术异常，以及 Recognition 过程结果与 `vocabulary_result` 的映射。 |
 | Recognition 交互流程规范 | [`docs/产品规格/Recognition交互流程规范.md`](docs/产品规格/Recognition交互流程规范.md) | 定义 Recognition 的 Scene 进入条件、单题交互、题目与随机规则、学习反馈、复测完成流程，以及过程数据到 `vocabulary_result` 的转换。 |
 | Spelling 模块设计 | [`docs/产品规格/Spelling模块设计.md`](docs/产品规格/Spelling模块设计.md) | 定义场景对话填空的学习目标、输入匹配、三次机会、错误严重程度、复习边界及其到 `spelling_result` 的数据输出。 |

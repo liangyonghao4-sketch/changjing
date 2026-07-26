@@ -10,6 +10,7 @@
     "start:api": "node server/index.js",
     "build": "vite build",
     "preview": "vite preview",
+    "optimize:images": "node scripts/optimize-scene-images.mjs",
     "test:roleplay-semantic": "node scripts/run-roleplay-semantic-tests.mjs",
     "test:ai-response-validator": "node scripts/test-ai-response-validator.mjs",
     "test:ai-interpretation-policy": "node scripts/test-ai-interpretation-policy.mjs",
@@ -19,16 +20,21 @@
     "test:voice-input": "node scripts/test-voice-input-service.mjs",
     "test:pronunciation": "node scripts/test-pronunciation-analyzer.mjs",
     "test:speech-synthesis": "node scripts/test-speech-synthesis.mjs",
-    "test:learning-flow-actions": "node scripts/test-learning-flow-actions.mjs"
+    "test:learning-flow-actions": "node scripts/test-learning-flow-actions.mjs",
+    "test:release-hardening": "node scripts/test-release-hardening.mjs",
+    "test:real-life-course": "node scripts/test-real-life-course-enhancements.mjs"
   },
   "dependencies": {
-    "@vitejs/plugin-react": "latest",
+    "@vitejs/plugin-react": "6.0.3",
     "dotenv": "^17.4.2",
     "express": "^5.2.1",
     "openai": "^6.46.0",
-    "react": "latest",
-    "react-dom": "latest",
+    "react": "19.2.7",
+    "react-dom": "19.2.7",
     "undici": "^8.7.0",
-    "vite": "latest"
+    "vite": "8.1.4"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.3"
   }
 }

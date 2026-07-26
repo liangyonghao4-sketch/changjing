@@ -7,7 +7,7 @@
 - 状态机实现：`src/engine/taskStateMachine.js`
 - 执行工具：`scripts/run-roleplay-semantic-tests.mjs`
 - 数据集案例数：20
-- 执行时间：2026-07-22T01:55:02.983Z
+- 执行时间：2026-07-26T12:25:56.481Z
 
 ## 2. 执行方式
 
@@ -31,12 +31,12 @@
 | `T1-02` | 同义表达 | `There are two of us.` | 通过 | 符合预期 |
 | `T1-03` | 不自然但可理解 | `We are two people.` | 通过 | 符合预期 |
 | `T1-04` | 不应完成 | `Hello.` | 通过 | 符合预期 |
-| `T1-05` | 多任务同时完成 | `A table for two, please.` | 通过 | 符合预期 |
-| `T2-01` | 标准表达 | `I'd like a table, please.` | 通过 | 符合预期 |
-| `T2-02` | 同义表达 | `Can we have a seat?` | 通过 | 符合预期 |
-| `T2-03` | 不自然但可理解 | `I want table.` | 通过 | 符合预期 |
-| `T2-04` | 不应完成 | `Two people.` | 通过 | 符合预期 |
-| `T2-05` | 多任务同时完成 | `There are three of us. We need a table, please.` | 通过 | 符合预期 |
+| `T1-05` | 多任务同时完成 | `A table for two by the window, please.` | 通过 | 符合预期 |
+| `T2-01` | 标准表达 | `I'd like a table by the window, please.` | 通过 | 符合预期 |
+| `T2-02` | 同义表达 | `Can we have a table? Any table is fine.` | 通过 | 符合预期 |
+| `T2-03` | 不自然但可理解 | `I want table window.` | 通过 | 符合预期 |
+| `T2-04` | 信息不完整 | `I'd like a table, please.` | 通过 | 符合预期 |
+| `T2-05` | 多任务同时完成 | `There are three of us. We need a table by the window, please.` | 通过 | 符合预期 |
 | `T3-01` | 标准表达 | `Thank you.` | 通过 | 符合预期 |
 | `T3-02` | 同义表达 | `Sure.` | 通过 | 符合预期 |
 | `T3-03` | 不自然但可理解 | `I sit now.` | 通过 | 符合预期 |

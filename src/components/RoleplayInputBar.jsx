@@ -9,13 +9,15 @@ function RoleplayInputBar({
   voiceActive,
   voiceSupported,
 }) {
+  const sendDisabled = disabled || !value.trim()
+
   return (
     <form
       className="roleplay-input-bar"
       aria-label="Roleplay 输入操作"
       onSubmit={(event) => {
         event.preventDefault()
-        onSend()
+        if (!sendDisabled) onSend()
       }}
     >
       <input
@@ -26,7 +28,7 @@ function RoleplayInputBar({
         type="text"
         value={value}
       />
-      <button className="roleplay-send-button" disabled={disabled} type="submit"><UiIcon name="send" size={19}/>发送</button>
+      <button className="roleplay-send-button" disabled={sendDisabled} type="submit"><UiIcon name="send" size={19}/>发送</button>
       <button
         className={`roleplay-voice-button${voiceActive ? ' active' : ''}`}
         disabled={disabled || !voiceSupported}

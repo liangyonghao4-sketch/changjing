@@ -145,7 +145,10 @@ test('GET /api/health 返回 AI 后端可用状态', async () => {
     const body = await response.json()
 
     assert.equal(response.status, 200)
-    assert.deepEqual(body, { status: 'ok', service: 'ai-analysis' })
+    assert.equal(body.status, 'ok')
+    assert.equal(body.service, 'ai-analysis')
+    assert.equal(typeof body.backend.provider, 'string')
+    assert.equal(typeof body.backend.configured, 'boolean')
   } finally {
     await new Promise((resolve, reject) => server.close((error) => (error ? reject(error) : resolve())))
   }

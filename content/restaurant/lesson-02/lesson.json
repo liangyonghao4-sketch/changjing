@@ -29,7 +29,7 @@
       "scene_id": "restaurant_lesson_02",
       "scene_name": "Ordering food and drinks",
       "description": "A customer orders food and a drink from a waiter in a warm restaurant.",
-      "image_path": "assets/images/scenes/lesson-02-ordering.png",
+      "image_path": "assets/images/scenes/lesson-02-ordering.webp",
       "image_style": "warm_cartoon_lifestyle_illustration",
       "image_ratio": "1672:941",
       "hotspots": [

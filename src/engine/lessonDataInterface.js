@@ -21,6 +21,7 @@ export function createLessonDataInterface(lesson) {
     getRoleplay: () => lesson.content.roleplay,
     getSummary: () => lesson.content.summary,
     getTaskObjective: () => lesson.task_objective,
+    getTaskLanguageMap: () => lesson.task_language_map || {},
     getTaskNameMap: () => taskNameMap,
     getDifficulty: () => lesson.difficulty,
     getCompletionRules: () => lesson.completion_rules,

@@ -40,7 +40,7 @@ Recognition 完成
 第三次仍错：显示正确拼写并加入复习内容
 ```
 
-每题只缺少一个关键词。Restaurant Lesson 1 使用两段固定顺序的餐厅场景对话，共 7 个填空项，只测试 Scene 已学习的 7 个场景词。`people`、`welcome`、`please` 可以作为非空缺的对话语境出现，但不作为拼写答案。
+每题只缺少一个关键词。Spelling item 使用 `required` 控制是否进入正式练习；字段缺省时按 `true` 兼容旧课程。Restaurant Lesson 1 当前试点只保留 `people`、`table`、`window`、`seat`、`menu` 5 个任务链核心填空；`restaurant`、`entrance`、`customer` 只承担场景理解，`waiter` 和 `please` 主要承担听力及表达辅助，不再机械进入拼写训练。
 
 ## 四、数据输入
 
@@ -194,7 +194,7 @@ Spelling 完成后，由 Learning Engine 将模块结果写入既有：
 
 | 字段 | 用途 |
 |---|---|
-| `total_items` | 本课拼写填空总题数，Restaurant Lesson 1 为 7。 |
+| `total_items` | 本课拼写填空总题数，Restaurant Lesson 1 当前为 5。 |
 | `first_try_correct` | 第一次输入即正确的题数。 |
 | `retry_correct` | 第 2 或第 3 次输入后正确的题数。 |
 | `revealed_answers` | 第 3 次仍错而展示正确答案的题数。 |

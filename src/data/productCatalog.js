@@ -4,7 +4,7 @@ export const PRODUCT_SCENES = Object.freeze([
     name_en: 'Restaurant',
     name_zh: '餐厅',
     status: 'learning',
-    image_path: '/assets/images/scenes/lesson-01-entry.png',
+    image_path: '/assets/images/scenes/lesson-01-entry.webp',
     icon: 'restaurant',
   },
   { scene_id: 'supermarket', name_en: 'Supermarket', name_zh: '超市', status: 'coming_soon', icon: 'store' },
@@ -21,7 +21,7 @@ export const RESTAURANT_LESSONS = Object.freeze([
     title: '进入餐厅与请求座位',
     description: '进入餐厅、说明人数、请求座位并拿到菜单',
     available: true,
-    image_path: '/assets/images/scenes/lesson-01-entry.png',
+    image_path: '/assets/images/scenes/lesson-01-entry.webp',
     icon: 'restaurant',
   },
   {
@@ -30,7 +30,7 @@ export const RESTAURANT_LESSONS = Object.freeze([
     title: '预约、排队与等位',
     description: '确认预约信息，在没有空位时完成等候交流',
     available: true,
-    image_path: '/assets/images/scenes/lesson-02-reservation.png',
+    image_path: '/assets/images/scenes/lesson-02-reservation.webp',
     icon: 'restaurant',
   },
   {
@@ -39,7 +39,7 @@ export const RESTAURANT_LESSONS = Object.freeze([
     title: '菜单、推荐与饮食需求',
     description: '询问今日特餐、菜品推荐、食材和饮食需求',
     available: true,
-    image_path: '/assets/images/scenes/lesson-03-menu-needs.png',
+    image_path: '/assets/images/scenes/lesson-03-menu-needs.webp',
     icon: 'notebook',
   },
   {
@@ -48,7 +48,7 @@ export const RESTAURANT_LESSONS = Object.freeze([
     title: '选择食物和饮料',
     description: '选择食物和饮料，完成基础点餐',
     available: true,
-    image_path: '/assets/images/scenes/lesson-02-ordering.png',
+    image_path: '/assets/images/scenes/lesson-02-ordering.webp',
     icon: 'notebook',
   },
   {
@@ -57,7 +57,7 @@ export const RESTAURANT_LESSONS = Object.freeze([
     title: '数量、熟度与售罄',
     description: '选择份量和熟度，并在菜品售罄时选择替代项',
     available: true,
-    image_path: '/assets/images/scenes/lesson-05-doneness.png',
+    image_path: '/assets/images/scenes/lesson-05-doneness.webp',
     icon: 'target',
   },
   {
@@ -66,7 +66,7 @@ export const RESTAURANT_LESSONS = Object.freeze([
     title: '修改点餐要求',
     description: '去掉内容、增加需求、替换配菜并确认修改',
     available: true,
-    image_path: '/assets/images/scenes/lesson-03-modifications.png',
+    image_path: '/assets/images/scenes/lesson-03-modifications.webp',
     icon: 'review',
   },
   {
@@ -75,7 +75,7 @@ export const RESTAURANT_LESSONS = Object.freeze([
     title: '用餐中服务与打包',
     description: '请求续杯和餐具，并打包剩余食物',
     available: true,
-    image_path: '/assets/images/scenes/lesson-07-service.png',
+    image_path: '/assets/images/scenes/lesson-07-service.webp',
     icon: 'chat',
   },
   {
@@ -84,7 +84,7 @@ export const RESTAURANT_LESSONS = Object.freeze([
     title: '处理餐品问题',
     description: '说明菜品或饮料问题，请求更换并确认解决',
     available: true,
-    image_path: '/assets/images/scenes/lesson-04-problems.png',
+    image_path: '/assets/images/scenes/lesson-04-problems.webp',
     icon: 'chat',
   },
   {
@@ -93,7 +93,7 @@ export const RESTAURANT_LESSONS = Object.freeze([
     title: '结账并离开餐厅',
     description: '请求账单、选择付款方式并完成结账离店',
     available: true,
-    image_path: '/assets/images/scenes/lesson-05-payment.png',
+    image_path: '/assets/images/scenes/lesson-05-payment.webp',
     icon: 'target',
   },
   {
@@ -102,7 +102,7 @@ export const RESTAURANT_LESSONS = Object.freeze([
     title: '完整餐厅交流综合挑战',
     description: '串联到店、点餐、问题处理和结账任务',
     available: true,
-    image_path: '/assets/images/scenes/lesson-10-challenge.png',
+    image_path: '/assets/images/scenes/lesson-10-challenge.webp',
     icon: 'target',
   },
 ])

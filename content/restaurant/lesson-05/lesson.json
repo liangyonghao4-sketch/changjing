@@ -29,7 +29,7 @@
       "scene_id": "restaurant_lesson_05",
       "scene_name": "Paying and leaving",
       "description": "A customer requests the bill, pays by card, and receives a receipt from the waiter.",
-      "image_path": "assets/images/scenes/lesson-05-payment.png",
+      "image_path": "assets/images/scenes/lesson-05-payment.webp",
       "image_style": "warm_cartoon_lifestyle_illustration",
       "image_ratio": "1672:941",
       "hotspots": [

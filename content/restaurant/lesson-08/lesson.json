@@ -16,7 +16,7 @@
   "content": {
     "scene": {
       "scene_id": "restaurant_lesson_08", "scene_name": "Doneness and availability", "description": "A waiter explains steak doneness, portions, sides, and an unavailable item.",
-      "image_path": "assets/images/scenes/lesson-05-doneness.png", "image_style": "warm_cartoon_lifestyle_illustration", "image_ratio": "1672:941",
+      "image_path": "assets/images/scenes/lesson-05-doneness.webp", "image_style": "warm_cartoon_lifestyle_illustration", "image_ratio": "1672:941",
       "hotspots": [
         {"word": "steak", "x": 25, "y": 74, "width": 34, "height": 23, "label_position": {"visible": true, "x": 36, "y": 66}},
         {"word": "rare", "x": 13, "y": 53, "width": 13, "height": 14, "label_position": {"visible": true, "x": 8, "y": 42}},

@@ -10,26 +10,48 @@
     "task_objective": "Complete the real-life exchange from entering a restaurant to receiving the menu.",
     "task_list": [
       {"task_id": "task_001", "description": "说明用餐人数"},
-      {"task_id": "task_002", "description": "请求餐桌或座位"},
+      {"task_id": "task_002", "description": "请求餐桌并表达座位偏好"},
       {"task_id": "task_003", "description": "听懂入座安排并作出合理回应"},
       {"task_id": "task_004", "description": "接过菜单并作出合理回应"}
     ],
-    "success_condition": "Evaluate completion by the four core tasks; greetings, please, and thanks are not independent mandatory tasks."
+    "success_condition": "Evaluate completion by the four core tasks; the table request includes stating the assigned seating preference. Greetings, please, and thanks are not independent mandatory tasks."
   },
   "difficulty": {
     "level": "Lv1",
     "vocabulary_count": 10,
     "sentence_complexity": "simple",
-    "dialogue_rounds": 3,
+    "dialogue_rounds": 4,
     "user_expression_level": "low",
     "tolerance_level": "high"
+  },
+  "task_language_map": {
+    "task_001": {
+      "vocabulary": ["people", "one", "two", "four"],
+      "listening_prompts": ["How many people?"],
+      "practice_phrases": ["One person, please.", "Two people, please.", "There are four of us."]
+    },
+    "task_002": {
+      "vocabulary": ["table", "seat", "window", "please"],
+      "listening_prompts": ["Would you like a table?", "Would you like to sit by the window?"],
+      "practice_phrases": ["A table for two, please.", "By the window, please.", "Any table is fine."]
+    },
+    "task_003": {
+      "vocabulary": ["seat", "please"],
+      "listening_prompts": ["Please have a seat."],
+      "practice_phrases": ["Okay, thank you.", "Sure."]
+    },
+    "task_004": {
+      "vocabulary": ["menu", "please"],
+      "listening_prompts": ["Here is the menu."],
+      "practice_phrases": ["Thank you.", "May I have the menu, please?"]
+    }
   },
   "content": {
     "scene": {
       "scene_id": "restaurant_lesson_01",
       "scene_name": "Restaurant",
       "description": "The user enters a restaurant and completes the basic seating and menu task.",
-      "image_path": "assets/images/scenes/lesson-01-entry.png",
+      "image_path": "assets/images/scenes/lesson-01-entry.webp",
       "image_style": "warm_cartoon_lifestyle_illustration",
       "image_ratio": "1672:941",
       "hotspots": [
@@ -45,21 +67,21 @@
       "related_tasks": ["task_001", "task_002", "task_003", "task_004"]
     },
     "vocabulary": [
-      {"vocab_id": "vocab_001", "word": "restaurant", "translation": "餐厅", "part_of_speech": "noun", "presentation_stage": "scene", "learning_role": "scene_context", "pronunciation": {"accent": "en-US", "ipa": "/ˈres.tə.rɑːnt/", "audio_path": "assets/audio/restaurant/lesson-01/vocabulary/restaurant.wav"}, "related_phrases": ["Welcome to our restaurant."], "recognition_required": true, "spelling_required": true},
-      {"vocab_id": "vocab_002", "word": "entrance", "translation": "入口", "part_of_speech": "noun", "presentation_stage": "scene", "learning_role": "scene_context", "pronunciation": {"accent": "en-US", "ipa": "/ˈen.trəns/", "audio_path": "assets/audio/restaurant/lesson-01/vocabulary/entrance.wav"}, "related_phrases": ["A customer walks through the entrance."], "recognition_required": true, "spelling_required": true},
-      {"vocab_id": "vocab_003", "word": "customer", "translation": "顾客", "part_of_speech": "noun", "presentation_stage": "scene", "learning_role": "scene_context", "pronunciation": {"accent": "en-US", "ipa": "/ˈkʌs.tə.mɚ/", "audio_path": "assets/audio/restaurant/lesson-01/vocabulary/customer.wav"}, "related_phrases": ["A customer walks through the entrance."], "recognition_required": true, "spelling_required": true},
-      {"vocab_id": "vocab_004", "word": "waiter", "translation": "服务员", "part_of_speech": "noun", "presentation_stage": "scene", "learning_role": "scene_context", "pronunciation": {"accent": "en-US", "ipa": "/ˈweɪ.t̬ɚ/", "audio_path": "assets/audio/restaurant/lesson-01/vocabulary/waiter.wav"}, "related_phrases": ["The waiter shows the customer a table."], "recognition_required": true, "spelling_required": true},
+      {"vocab_id": "vocab_001", "word": "restaurant", "translation": "餐厅", "part_of_speech": "noun", "presentation_stage": "scene", "learning_role": "scene_context", "pronunciation": {"accent": "en-US", "ipa": "/ˈres.tə.rɑːnt/", "audio_path": "assets/audio/restaurant/lesson-01/vocabulary/restaurant.wav"}, "related_phrases": ["Welcome to our restaurant."], "recognition_required": false, "spelling_required": false},
+      {"vocab_id": "vocab_002", "word": "entrance", "translation": "入口", "part_of_speech": "noun", "presentation_stage": "scene", "learning_role": "scene_context", "pronunciation": {"accent": "en-US", "ipa": "/ˈen.trəns/", "audio_path": "assets/audio/restaurant/lesson-01/vocabulary/entrance.wav"}, "related_phrases": ["A customer walks through the entrance."], "recognition_required": false, "spelling_required": false},
+      {"vocab_id": "vocab_003", "word": "customer", "translation": "顾客", "part_of_speech": "noun", "presentation_stage": "scene", "learning_role": "scene_context", "pronunciation": {"accent": "en-US", "ipa": "/ˈkʌs.tə.mɚ/", "audio_path": "assets/audio/restaurant/lesson-01/vocabulary/customer.wav"}, "related_phrases": ["A customer walks through the entrance."], "recognition_required": false, "spelling_required": false},
+      {"vocab_id": "vocab_004", "word": "waiter", "translation": "服务员", "part_of_speech": "noun", "presentation_stage": "scene", "learning_role": "listening_language", "pronunciation": {"accent": "en-US", "ipa": "/ˈweɪ.t̬ɚ/", "audio_path": "assets/audio/restaurant/lesson-01/vocabulary/waiter.wav"}, "related_phrases": ["The waiter shows the customer a table."], "recognition_required": true, "spelling_required": false},
       {"vocab_id": "vocab_005", "word": "table", "translation": "餐桌", "part_of_speech": "noun", "presentation_stage": "scene", "learning_role": "task_language", "pronunciation": {"accent": "en-US", "ipa": "/ˈteɪ.bəl/", "audio_path": "assets/audio/restaurant/lesson-01/vocabulary/table.wav"}, "related_phrases": ["A table for one, please."], "recognition_required": true, "spelling_required": true},
       {"vocab_id": "vocab_006", "word": "seat", "translation": "座位", "part_of_speech": "noun", "presentation_stage": "scene", "learning_role": "task_language", "pronunciation": {"accent": "en-US", "ipa": "/siːt/", "audio_path": "assets/audio/restaurant/lesson-01/vocabulary/seat.wav"}, "related_phrases": ["Please have a seat."], "recognition_required": true, "spelling_required": true},
       {"vocab_id": "vocab_007", "word": "menu", "translation": "菜单", "part_of_speech": "noun", "presentation_stage": "scene", "learning_role": "task_language", "pronunciation": {"accent": "en-US", "ipa": "/ˈmen.juː/", "audio_path": "assets/audio/restaurant/lesson-01/vocabulary/menu.wav"}, "related_phrases": ["Here is the menu."], "recognition_required": true, "spelling_required": true},
-      {"vocab_id": "vocab_008", "word": "people", "translation": "人；人数", "part_of_speech": "noun", "presentation_stage": "dialogue", "learning_role": "task_language", "pronunciation": {"accent": "en-US", "ipa": null, "audio_path": "assets/audio/restaurant/lesson-01/vocabulary/people.wav"}, "related_phrases": ["How many people?"], "recognition_required": false, "spelling_required": false},
-      {"vocab_id": "vocab_009", "word": "welcome", "translation": "欢迎", "part_of_speech": "interjection", "presentation_stage": "dialogue", "learning_role": "task_language", "pronunciation": {"accent": "en-US", "ipa": null, "audio_path": "assets/audio/restaurant/lesson-01/vocabulary/welcome.wav"}, "related_phrases": ["Welcome to our restaurant."], "recognition_required": false, "spelling_required": false},
-      {"vocab_id": "vocab_010", "word": "please", "translation": "请", "part_of_speech": "adverb", "presentation_stage": "dialogue", "learning_role": "task_language", "pronunciation": {"accent": "en-US", "ipa": null, "audio_path": "assets/audio/restaurant/lesson-01/vocabulary/please.wav"}, "related_phrases": ["A table for one, please.", "Yes, please."], "recognition_required": false, "spelling_required": false}
+      {"vocab_id": "vocab_008", "word": "people", "translation": "人；人数", "part_of_speech": "noun", "presentation_stage": "dialogue", "learning_role": "task_language", "pronunciation": {"accent": "en-US", "ipa": null, "audio_path": "assets/audio/restaurant/lesson-01/vocabulary/people.wav"}, "related_phrases": ["How many people?", "Two people, please."], "recognition_required": true, "spelling_required": true},
+      {"vocab_id": "vocab_009", "word": "window", "translation": "窗户；窗边", "part_of_speech": "noun", "presentation_stage": "dialogue", "learning_role": "task_language", "pronunciation": {"accent": "en-US", "ipa": "/ˈwɪn.doʊ/", "audio_path": null}, "related_phrases": ["By the window, please.", "Is a window table available?"], "recognition_required": true, "spelling_required": true},
+      {"vocab_id": "vocab_010", "word": "please", "translation": "请", "part_of_speech": "adverb", "presentation_stage": "dialogue", "learning_role": "communication_strategy", "pronunciation": {"accent": "en-US", "ipa": "/pliːz/", "audio_path": "assets/audio/restaurant/lesson-01/vocabulary/please.wav"}, "related_phrases": ["A table for two, please.", "By the window, please."], "recognition_required": true, "spelling_required": false}
     ],
     "recognition": {
       "mode": "listen_and_choose_word",
-      "target_vocab_ids": ["vocab_001", "vocab_002", "vocab_003", "vocab_004", "vocab_005", "vocab_006", "vocab_007"],
-      "distractor_words": ["hotel", "school", "teacher", "book", "window", "door", "chair", "water", "coffee", "ticket", "phone", "bus"],
+      "target_vocab_ids": ["vocab_004", "vocab_005", "vocab_006", "vocab_007", "vocab_008", "vocab_009", "vocab_010"],
+      "distractor_words": ["hotel", "school", "teacher", "book", "welcome", "door", "chair", "water", "coffee", "ticket", "phone", "bus"],
       "options_per_question": 4,
       "retry_wrong_words_once": true,
       "second_wrong_action": "needs_review"
@@ -70,14 +92,37 @@
       "option_provided": false,
       "case_sensitive": false,
       "dialogues": [
-        {"dialogue_id": "dialogue_001", "title": "Entering the restaurant", "items": [{"sentence_id": "sentence_001", "speaker": "narration", "full_sentence": "A customer arrives outside.", "blank_sentence": "A ______ arrives outside.", "answer": "customer", "audio": "assets/audio/restaurant/lesson-01/spelling/sentence_001.wav"}, {"sentence_id": "sentence_002", "speaker": "narration", "full_sentence": "She walks through the entrance.", "blank_sentence": "She walks through the ______.", "answer": "entrance", "audio": "assets/audio/restaurant/lesson-01/spelling/sentence_002.wav"}, {"sentence_id": "sentence_003", "speaker": "narration", "full_sentence": "She enters the restaurant.", "blank_sentence": "She enters the ______.", "answer": "restaurant", "audio": "assets/audio/restaurant/lesson-01/spelling/sentence_003.wav"}, {"sentence_id": "sentence_004", "speaker": "narration", "full_sentence": "A waiter says, Welcome!", "blank_sentence": "A ______ says, Welcome!", "answer": "waiter", "audio": "assets/audio/restaurant/lesson-01/spelling/sentence_004.wav"}]},
-        {"dialogue_id": "dialogue_002", "title": "Requesting a seat and getting the menu", "items": [{"sentence_id": "sentence_007", "speaker": "waiter", "full_sentence": "A table for how many people?", "blank_sentence": "A ______ for how many people?", "answer": "table", "audio": "assets/audio/restaurant/lesson-01/spelling/sentence_007.wav"}, {"sentence_id": "sentence_009", "speaker": "waiter", "full_sentence": "Please have a seat.", "blank_sentence": "Please have a ______.", "answer": "seat", "audio": "assets/audio/restaurant/lesson-01/spelling/sentence_009.wav"}, {"sentence_id": "sentence_010", "speaker": "waiter", "full_sentence": "Here is the menu.", "blank_sentence": "Here is the ______.", "answer": "menu", "audio": "assets/audio/restaurant/lesson-01/spelling/sentence_010.wav"}]}
+        {"dialogue_id": "dialogue_001", "title": "Requesting the right table", "items": [{"sentence_id": "sentence_task_001", "speaker": "customer", "full_sentence": "Two people, please.", "blank_sentence": "Two ______, please.", "answer": "people", "required": true, "audio": null}, {"sentence_id": "sentence_task_002", "speaker": "customer", "full_sentence": "A table for two, please.", "blank_sentence": "A ______ for two, please.", "answer": "table", "required": true, "audio": null}, {"sentence_id": "sentence_task_003", "speaker": "customer", "full_sentence": "By the window, please.", "blank_sentence": "By the ______, please.", "answer": "window", "required": true, "audio": null}]},
+        {"dialogue_id": "dialogue_002", "title": "Understanding the waiter", "items": [{"sentence_id": "sentence_task_004", "speaker": "waiter", "full_sentence": "Please have a seat.", "blank_sentence": "Please have a ______.", "answer": "seat", "required": true, "audio": "assets/audio/restaurant/lesson-01/spelling/sentence_009.wav"}, {"sentence_id": "sentence_task_005", "speaker": "waiter", "full_sentence": "Here is the menu.", "blank_sentence": "Here is the ______.", "answer": "menu", "required": true, "audio": "assets/audio/restaurant/lesson-01/spelling/sentence_010.wav"}]}
       ]
     },
     "roleplay": {
       "roleplay_id": "restaurant_lesson_01_roleplay",
       "mode": "task_state_machine",
-      "context": "The user enters a restaurant and needs a seat and a menu.",
+      "context": "The user enters a restaurant, states the assigned party size, requests a table with the assigned seating preference, accepts the seating arrangement, and receives a menu.",
+      "hint_policy": {
+        "repeat_attempt_levels": ["full", "reduced"],
+        "fallback": "reduced"
+      },
+      "communication_strategies": [
+        {"id": "request_repeat", "examples": ["Could you repeat that?", "Pardon?"]},
+        {"id": "request_slow", "examples": ["Could you speak more slowly?", "That was too fast."]}
+      ],
+      "scenario_variables": {
+        "party_size": {
+          "options": [
+            {"value": 1, "learner_brief_zh": "你独自用餐", "ai_context": "The customer is dining alone."},
+            {"value": 2, "learner_brief_zh": "你和一位同伴用餐", "ai_context": "The customer needs a table for two."},
+            {"value": 4, "learner_brief_zh": "你们一共四人用餐", "ai_context": "The customer needs a table for four."}
+          ]
+        },
+        "seating_preference": {
+          "options": [
+            {"value": "any", "learner_brief_zh": "普通座位即可", "ai_context": "The customer has no special seating preference."},
+            {"value": "window", "learner_brief_zh": "你希望坐在窗边", "ai_context": "The customer prefers a table by the window."}
+          ]
+        }
+      },
       "roles": {"ai": "restaurant waiter", "user": "customer"},
       "tasks": ["task_001", "task_002", "task_003", "task_004"],
       "task_rules": [
@@ -85,6 +130,7 @@
           "task_id": "task_001",
           "description": "说明用餐人数",
           "response_hint_zh": "请用英语说明有几个人用餐。",
+          "short_hint_zh": "关键词：用餐人数。",
           "required_intents": ["provide_people_number"],
           "required_entities": ["people"],
           "follow_up_prompt": "How many people?",
@@ -93,18 +139,20 @@
         },
         {
           "task_id": "task_002",
-          "description": "请求餐桌或座位",
-          "response_hint_zh": "请用英语请求一张餐桌或座位。",
-          "required_intents": ["request_table", "request_seat"],
-          "required_entities": [],
-          "follow_up_prompt": "Would you like a table?",
-          "simplified_prompt": "A table or a seat?",
-          "completion_conditions": {"match_mode": "any", "minimum_matches": 1}
+          "description": "请求餐桌并表达座位偏好",
+          "response_hint_zh": "请用英语请求餐桌，并按照本次情境说明是否希望坐在窗边。",
+          "short_hint_zh": "关键词：table + window / any table。",
+          "required_intents": ["request_table", "state_seating_preference"],
+          "required_entities": ["seating_preference"],
+          "follow_up_prompt": "Would you like a table, and would you prefer the window?",
+          "simplified_prompt": "A table? Window or any seat?",
+          "completion_conditions": {"match_mode": "any", "minimum_matches": 3}
         },
         {
           "task_id": "task_003",
           "description": "听懂入座安排并作出合理回应",
           "response_hint_zh": "请用英语表示你听懂并接受入座安排，例如表达“好的”或“谢谢”。",
+          "short_hint_zh": "回应入座安排。",
           "required_intents": ["acknowledge_seating"],
           "required_entities": [],
           "follow_up_prompt": "Is that okay?",
@@ -115,6 +163,7 @@
           "task_id": "task_004",
           "description": "接过菜单并作出合理回应",
           "response_hint_zh": "请用英语回应已经收到菜单，例如表达“好的”或“谢谢”。",
+          "short_hint_zh": "回应收到菜单。",
           "required_intents": ["acknowledge_menu"],
           "required_entities": [],
           "follow_up_prompt": "Here is your menu. Is that okay?",

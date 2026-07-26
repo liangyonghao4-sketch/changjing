@@ -6,6 +6,7 @@
 - `app.js`：创建 Express 应用并挂载 `/api/ai`。
 - `routes/aiAnalyzeRoute.js`：校验请求并提供 `POST /api/ai/analyze`。
 - `app.js` 同时提供 `GET /api/health`，供一键启动程序分别检查 AI 后端状态。
+- 健康检查的 `backend.configured` 会明确提示当前供应商是否已配置 API Key，但不会返回或记录 Key。
 - `services/aiAnalysisService.js`：根据后端配置选择模型供应商。
 - `services/deepseekAnalysisService.js`：通过 DeepSeek Chat Completions JSON Output 获取语义分析。
 - `services/openaiAnalysisService.js`：通过 OpenAI Responses API 获取结构化语义分析。

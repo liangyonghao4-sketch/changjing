@@ -131,7 +131,10 @@ function createMachineAtCasePrecondition(roleplayConfig, caseId) {
 
   machine = submitAnalysis(
     machine,
-    successfulAnalysis({ people: 1 }, ['provide_people_number', 'request_table']),
+    successfulAnalysis(
+      { people: 1, seating_preference: 'any' },
+      ['provide_people_number', 'request_table', 'state_seating_preference'],
+    ),
   ).machine
 
   if (caseId.startsWith('T3-')) return machine

@@ -33,8 +33,49 @@
     },
     "vocabulary": [],
     "recognition": {},
-    "spelling": {},
-    "roleplay": {},
+    "spelling": {
+      "mode": "dialogue_cloze",
+      "attempt_limit": 3,
+      "option_provided": false,
+      "case_sensitive": false,
+      "dialogues": [
+        {
+          "dialogue_id": "",
+          "title": "",
+          "items": [
+            {
+              "sentence_id": "",
+              "speaker": "",
+              "full_sentence": "",
+              "blank_sentence": "",
+              "answer": "",
+              "required": true,
+              "audio": ""
+            }
+          ]
+        }
+      ]
+    },
+    "roleplay": {
+      "roleplay_id": "",
+      "mode": "task_state_machine",
+      "context": "",
+      "hint_policy": {
+        "repeat_attempt_levels": ["full", "reduced"],
+        "fallback": "reduced"
+      },
+      "communication_strategies": [
+        {"id": "request_repeat", "examples": ["Could you repeat that?"]},
+        {"id": "request_slow", "examples": ["Could you speak more slowly?"]}
+      ],
+      "scenario_variables": {},
+      "roles": {},
+      "tasks": [],
+      "task_rules": [],
+      "states": [],
+      "evaluation": {},
+      "retry_policy": {}
+    },
     "summary": {}
   },
   "completion_rules": {}

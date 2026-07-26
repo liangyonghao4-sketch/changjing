@@ -15,6 +15,7 @@ const courseAudioUrls = Object.fromEntries(
 
 let activeAudio = null
 let activeObjectUrl = null
+let activeCancel = null
 
 export function resolveCourseAudioUrl(audioPath) {
   if (!audioPath || typeof audioPath !== 'string') return null
@@ -32,8 +33,10 @@ export function stopCourseAudio() {
   if (activeAudio) {
     activeAudio.pause()
     activeAudio.currentTime = 0
-    activeAudio = null
   }
+  activeCancel?.()
+  activeCancel = null
+  activeAudio = null
   if (activeObjectUrl) {
     URL.revokeObjectURL(activeObjectUrl)
     activeObjectUrl = null
@@ -58,7 +61,7 @@ export async function playCourseAudioWithFallback(audioPath, {
   }
 }
 
-function playAudioUrl(audioUrl, audioPath, objectUrl = null) {
+function playAudioUrl(audioUrl, audioPath, objectUrl = null, timeoutMs = 15000) {
   stopCourseAudio()
 
   const audio = new Audio(audioUrl)
@@ -71,15 +74,28 @@ function playAudioUrl(audioUrl, audioPath, objectUrl = null) {
     const finish = (callback, value) => {
       if (settled) return
       settled = true
+      clearTimeout(timeoutId)
       if (activeAudio === audio) activeAudio = null
+      if (activeCancel === cancel) activeCancel = null
       if (activeObjectUrl === objectUrl && objectUrl) {
         URL.revokeObjectURL(objectUrl)
         activeObjectUrl = null
       }
       callback(value)
     }
+    const cancel = () => finish(reject, new Error(`Course audio playback stopped: ${audioPath}`))
+    const timeoutId = setTimeout(
+      () => finish(reject, new Error(`Course audio playback timed out: ${audioPath}`)),
+      timeoutMs,
+    )
+    activeCancel = cancel
 
     audio.addEventListener('ended', () => finish(resolve), { once: true })
+    audio.addEventListener(
+      'stalled',
+      () => finish(reject, new Error(`Course audio playback stalled: ${audioPath}`)),
+      { once: true },
+    )
     audio.addEventListener(
       'error',
       () => finish(reject, new Error(`Unable to play course audio: ${audioPath}`)),

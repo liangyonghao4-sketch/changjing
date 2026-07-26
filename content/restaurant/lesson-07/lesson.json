@@ -16,7 +16,7 @@
   "content": {
     "scene": {
       "scene_id": "restaurant_lesson_07", "scene_name": "Menu questions and dietary needs", "description": "A customer asks a waiter about menu choices and dietary needs.",
-      "image_path": "assets/images/scenes/lesson-03-menu-needs.png", "image_style": "warm_cartoon_lifestyle_illustration", "image_ratio": "1672:941",
+      "image_path": "assets/images/scenes/lesson-03-menu-needs.webp", "image_style": "warm_cartoon_lifestyle_illustration", "image_ratio": "1672:941",
       "hotspots": [
         {"word": "special", "x": 77, "y": 16, "width": 22, "height": 49, "label_position": {"visible": true, "x": 78, "y": 3}},
         {"word": "ingredient", "x": 70, "y": 49, "width": 29, "height": 33, "label_position": {"visible": true, "x": 77, "y": 45}},
