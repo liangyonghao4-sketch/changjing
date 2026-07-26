@@ -16,7 +16,7 @@
   "content": {
     "scene": {
       "scene_id": "restaurant_lesson_10", "scene_name": "Complete restaurant challenge", "description": "A complete restaurant visit review with arrival, ordering, service, and checkout objects.",
-      "image_path": "assets/images/scenes/lesson-10-challenge.png", "image_style": "warm_cartoon_lifestyle_illustration", "image_ratio": "1672:941",
+      "image_path": "assets/images/scenes/lesson-10-challenge.webp", "image_style": "warm_cartoon_lifestyle_illustration", "image_ratio": "1672:941",
       "hotspots": [
         {"word": "reservation", "x": 76, "y": 21, "width": 23, "height": 58, "label_position": {"visible": true, "x": 77, "y": 5}},
         {"word": "table", "x": 0, "y": 71, "width": 74, "height": 29, "label_position": {"visible": true, "x": 4, "y": 72}},

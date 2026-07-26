@@ -15,7 +15,9 @@ function SpellingPage({ lessonData, moduleProgress, onComplete, onProgress }) {
   const spelling = lessonData.getSpelling()
   const vocabulary = lessonData.getVocabulary()
   const spellingItems = spelling.dialogues.flatMap((dialogue) => (
-    dialogue.items.map((item) => ({ dialogue, item }))
+    dialogue.items
+      .filter((item) => item.required !== false)
+      .map((item) => ({ dialogue, item }))
   ))
   const totalItems = spellingItems.length
   const configuredSentenceIds = new Set(spellingItems.map(({ item }) => item.sentence_id))

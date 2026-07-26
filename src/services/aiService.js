@@ -69,6 +69,15 @@ function analyzeConfiguredRestaurantTask(input, allowedIntents, acknowledgement)
     entities.people = people
   }
   if (has('request_table') && /\b(table|seat)\b/.test(input)) intents.push('request_table')
+  if (has('state_seating_preference')) {
+    if (/\b(window|by the window)\b/.test(input)) {
+      intents.push('state_seating_preference')
+      entities.seating_preference = 'window'
+    } else if (/\b(any table|any seat|no preference|doesn(?:'|’)t matter|wherever)\b/.test(input)) {
+      intents.push('state_seating_preference')
+      entities.seating_preference = 'any'
+    }
+  }
 
   if (has('state_reservation_status') && /\b(reservation|reserved|booked|walk[ -]?in|no reservation)\b/.test(input)) {
     intents.push('state_reservation_status')

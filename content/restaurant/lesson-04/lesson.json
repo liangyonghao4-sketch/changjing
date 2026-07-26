@@ -29,7 +29,7 @@
       "scene_id": "restaurant_lesson_04",
       "scene_name": "Reporting an order problem",
       "description": "A customer explains a wrong dish, a missing drink, and asks the waiter for a replacement.",
-      "image_path": "assets/images/scenes/lesson-04-problems.png",
+      "image_path": "assets/images/scenes/lesson-04-problems.webp",
       "image_style": "warm_cartoon_lifestyle_illustration",
       "image_ratio": "1672:941",
       "hotspots": [

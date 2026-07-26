@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { DEFAULT_LESSON_ID, getNextLessonId, loadLesson } from './data/lessonLoader.js'
+import { getLessonAccess } from './data/courseAccess.js'
 import { createLessonDataInterface } from './engine/lessonDataInterface.js'
 import {
   advanceLearningFlow,
@@ -60,6 +61,19 @@ function App() {
 
     const searchParams = new URLSearchParams(window.location.search)
     const requestedLessonId = searchParams.get('lesson_id') || DEFAULT_LESSON_ID
+    const access = getLessonAccess(requestedLessonId, listLessonAttempts())
+
+    if (!access.allowed) {
+      const url = new URL(window.location.href)
+      url.search = ''
+      url.searchParams.set('view', 'restaurant')
+      url.searchParams.set('notice', access.reason)
+      if (access.prerequisite) {
+        url.searchParams.set('required_lesson', String(access.prerequisite.lesson_number))
+      }
+      window.location.replace(url)
+      return undefined
+    }
 
     loadLesson(requestedLessonId)
       .then((loadedLesson) => {
@@ -70,6 +84,7 @@ function App() {
           lesson_id: loadedLesson.lesson_id,
           requested_module: searchParams.get('page') || 'scene',
           attempt_id: searchParams.get('attempt_id') || '',
+          lesson_config: loadedLesson,
         })
 
         setLesson(lessonData)
@@ -144,6 +159,7 @@ function App() {
       const nextFlow = createNewLearningFlow({
         lesson_id: lesson.lesson.lesson_id,
         requested_module: requestedModule,
+        lesson_config: lesson.lesson,
       })
       setSummaryNotice('')
       setFlow(nextFlow)
@@ -187,6 +203,7 @@ function App() {
         <RoleplayPage
           lessonData={lesson}
           moduleProgress={flow.current_module_progress}
+          sessionContext={flow.session_context}
           onComplete={completeCurrentModule}
           onProgress={saveCurrentModuleProgress}
         />

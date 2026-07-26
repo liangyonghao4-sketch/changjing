@@ -1,4 +1,4 @@
-const sceneImageModules = import.meta.glob('../../assets/images/scenes/**/*.{png,jpg,jpeg,webp}', {
+const sceneImageModules = import.meta.glob('../../assets/images/scenes/**/*.webp', {
   eager: true,
   import: 'default',
   query: '?url',

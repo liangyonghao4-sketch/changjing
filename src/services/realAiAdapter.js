@@ -72,6 +72,8 @@ export async function analyzeUserInputReal(
     endpoint,
     timeoutMs = 15000,
     fetchImpl = globalThis.fetch,
+    retryCount = 1,
+    retryDelayMs = 250,
   } = {},
 ) {
   if (!endpoint) {
@@ -82,45 +84,69 @@ export async function analyzeUserInputReal(
     throw new RealAiAdapterError('Fetch is unavailable', 'CONFIGURATION_ERROR')
   }
 
-  const controller = new AbortController()
-  const timeoutId = setTimeout(() => controller.abort(), timeoutMs)
+  const transientErrorCodes = new Set([
+    'HTTP_429',
+    'HTTP_502',
+    'HTTP_503',
+    'HTTP_504',
+    'NETWORK_ERROR',
+    'TIMEOUT',
+  ])
 
-  try {
-    const response = await fetchImpl(endpoint, {
-      method: 'POST',
-      headers: {
-        Accept: 'application/json',
-        'Content-Type': 'application/json',
-      },
-      credentials: 'same-origin',
-      body: JSON.stringify(request),
-      signal: controller.signal,
-    })
+  const requestOnce = async () => {
+    const controller = new AbortController()
+    const timeoutId = setTimeout(() => controller.abort(), timeoutMs)
 
-    if (!response.ok) {
-      throw new RealAiAdapterError(
-        `AI service request failed with status ${response.status}`,
-        `HTTP_${response.status}`,
-      )
-    }
-
-    let payload
     try {
-      payload = await response.json()
+      const response = await fetchImpl(endpoint, {
+        method: 'POST',
+        headers: {
+          Accept: 'application/json',
+          'Content-Type': 'application/json',
+        },
+        credentials: 'same-origin',
+        body: JSON.stringify(request),
+        signal: controller.signal,
+      })
+
+      if (!response.ok) {
+        throw new RealAiAdapterError(
+          `AI service request failed with status ${response.status}`,
+          `HTTP_${response.status}`,
+        )
+      }
+
+      let payload
+      try {
+        payload = await response.json()
+      } catch (error) {
+        throw new RealAiAdapterError('AI service returned invalid JSON', 'INVALID_RESPONSE', error)
+      }
+
+      return normalizeRealAiResponse(payload)
     } catch (error) {
-      throw new RealAiAdapterError('AI service returned invalid JSON', 'INVALID_RESPONSE', error)
+      if (error instanceof RealAiAdapterError) throw error
+      if (error?.name === 'AbortError') {
+        throw new RealAiAdapterError('AI service request timed out', 'TIMEOUT', error)
+      }
+      throw new RealAiAdapterError('AI service request failed', 'NETWORK_ERROR', error)
+    } finally {
+      clearTimeout(timeoutId)
     }
-
-    return normalizeRealAiResponse(payload)
-  } catch (error) {
-    if (error instanceof RealAiAdapterError) throw error
-
-    if (error?.name === 'AbortError') {
-      throw new RealAiAdapterError('AI service request timed out', 'TIMEOUT', error)
-    }
-
-    throw new RealAiAdapterError('AI service request failed', 'NETWORK_ERROR', error)
-  } finally {
-    clearTimeout(timeoutId)
   }
+
+  let lastError
+  for (let attempt = 0; attempt <= retryCount; attempt += 1) {
+    try {
+      return await requestOnce()
+    } catch (error) {
+      lastError = error
+      const shouldRetry = attempt < retryCount
+        && transientErrorCodes.has(error?.technical_status?.error_code)
+      if (!shouldRetry) throw error
+      await new Promise((resolve) => setTimeout(resolve, retryDelayMs))
+    }
+  }
+
+  throw lastError
 }

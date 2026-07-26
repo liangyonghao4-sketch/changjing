@@ -1,6 +1,14 @@
 import UiIcon from './UiIcon.jsx'
 
-function RoleplayConversation({ aiRole, userRole, messages, activeTaskCount, processing, responseHint }) {
+function RoleplayConversation({
+  aiRole,
+  userRole,
+  messages,
+  activeTaskCount,
+  processing,
+  responseHint,
+  scenarioBrief,
+}) {
   return (
     <section className="roleplay-conversation" aria-label="AI 场景对话">
       <header className="roleplay-context-bar">
@@ -8,6 +16,12 @@ function RoleplayConversation({ aiRole, userRole, messages, activeTaskCount, pro
         <span><b>你的角色：</b>{userRole}</span>
         <span><b>当前任务：</b>{activeTaskCount} 个</span>
       </header>
+      {scenarioBrief?.length > 0 && (
+        <div className="roleplay-response-hint" role="note">
+          <UiIcon name="target" size={19}/>
+          <div><strong>本次情境</strong><p>{scenarioBrief.join('；')}</p></div>
+        </div>
+      )}
 
       <div className="roleplay-history" aria-label="对话记录">
         {messages.map((message) => (

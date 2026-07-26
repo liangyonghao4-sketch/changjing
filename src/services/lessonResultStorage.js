@@ -64,6 +64,7 @@ export function createLessonAttempt({
   current_progress: currentProgress = {},
   temporary_results: temporaryResults = {},
   module_progress: moduleProgress = {},
+  session_context: sessionContext = {},
 }, storage = getDefaultStorage()) {
   if (!lessonId) throw new Error('lesson_id is required to create a Lesson attempt')
 
@@ -84,6 +85,7 @@ export function createLessonAttempt({
     current_progress: clone(currentProgress),
     temporary_results: clone(temporaryResults),
     module_progress: clone(moduleProgress),
+    session_context: clone(sessionContext),
     lesson_result: null,
   }
 

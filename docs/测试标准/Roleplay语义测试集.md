@@ -17,7 +17,7 @@
 | 任务 ID | 任务名称 | 所在状态 | 必需意图 | 必需实体 |
 | --- | --- | --- | --- | --- |
 | `task_001` | 说明用餐人数 | `state_001` | `provide_people_number` | `people` |
-| `task_002` | 请求餐桌或座位 | `state_001` | `request_table` 或 `request_seat` | 无 |
+| `task_002` | 请求餐桌并表达座位偏好 | `state_001` | `request_table`、`state_seating_preference` | `seating_preference` |
 | `task_003` | 回应入座安排 | `state_002` | `acknowledge_seating` | 无 |
 | `task_004` | 回应接收菜单 | `state_003` | `acknowledge_menu` | 无 |
 
@@ -48,19 +48,19 @@
 | `T1-02` | 同义表达 | `There are two of us.` | `{ "people": 2 }` | `["provide_people_number"]` | `completed=[task_001]`；`pending=[task_002]`；`partially_completed=true`；`next_state=state_001` |
 | `T1-03` | 不自然但可理解 | `We are two people.` | `{ "people": 2 }` | `["provide_people_number"]` | `completed=[task_001]`；`pending=[task_002]`；`partially_completed=true`；`next_state=state_001`；语言优化不得改变任务结果 |
 | `T1-04` | 不应完成 | `Hello.` | `{}` | `[]` | `completed=[]`；`cannot_progress=true`；`task_001` 保持 `pending`；`next_state=state_001` |
-| `T1-05` | 多任务同时完成 | `A table for two, please.` | `{ "people": 2 }` | `["provide_people_number", "request_table"]` | `completed=[task_001,task_002]`；`pending=[]`；`partially_completed=false`；`next_state=state_002` |
+| `T1-05` | 多任务同时完成 | `A table for two by the window, please.` | `{ "people": 2, "seating_preference": "window" }` | `["provide_people_number", "request_table", "state_seating_preference"]` | `completed=[task_001,task_002]`；`pending=[]`；`partially_completed=false`；`next_state=state_002` |
 
-## 4. T2：请求餐桌或座位
+## 4. T2：请求餐桌并表达座位偏好
 
 除 `T2-05` 外，前置条件为 `state_001`、`task_001=completed`、`task_002=pending`，用于单独验证 T2 的配置匹配。
 
 | 案例 ID | 类型 | 用户输入 | 预期 `extracted_entities` | 预期 `understood_intent` | 预期状态机结果 |
 | --- | --- | --- | --- | --- | --- |
-| `T2-01` | 标准表达 | `I'd like a table, please.` | `{}` | `["request_table"]` | `completed=[task_002]`；`pending=[]`；`next_state=state_002` |
-| `T2-02` | 同义表达 | `Can we have a seat?` | `{}` | `["request_seat"]` | `completed=[task_002]`；`pending=[]`；`next_state=state_002` |
-| `T2-03` | 不自然但可理解 | `I want table.` | `{}` | `["request_table"]` | `completed=[task_002]`；`next_state=state_002`；可生成 `wording` 或 `grammar` 的轻微反馈，但不得阻止任务完成 |
-| `T2-04` | 不应完成 | `Two people.` | `{ "people": 2 }` | `["provide_people_number"]` | `completed=[]`；`cannot_progress=true`；`task_002` 保持 `pending`；`next_state=state_001` |
-| `T2-05` | 多任务同时完成 | `There are three of us. We need a table, please.` | `{ "people": 3 }` | `["provide_people_number", "request_table"]` | 前置为 T1、T2 均 `pending`；`completed=[task_001,task_002]`；`next_state=state_002` |
+| `T2-01` | 标准表达 | `I'd like a table by the window, please.` | `{ "seating_preference": "window" }` | `["request_table", "state_seating_preference"]` | `completed=[task_002]`；`pending=[]`；`next_state=state_002` |
+| `T2-02` | 同义表达 | `Can we have a table? Any table is fine.` | `{ "seating_preference": "any" }` | `["request_table", "state_seating_preference"]` | `completed=[task_002]`；`pending=[]`；`next_state=state_002` |
+| `T2-03` | 不自然但可理解 | `I want table window.` | `{ "seating_preference": "window" }` | `["request_table", "state_seating_preference"]` | `completed=[task_002]`；`next_state=state_002`；可生成 `wording` 或 `grammar` 的轻微反馈，但不得阻止任务完成 |
+| `T2-04` | 信息不完整 | `I'd like a table, please.` | `{}` | `["request_table"]` | `completed=[]`；`cannot_progress=true`；`task_002` 保持 `pending`；`next_state=state_001` |
+| `T2-05` | 多任务同时完成 | `There are three of us. We need a table by the window, please.` | `{ "people": 3, "seating_preference": "window" }` | `["provide_people_number", "request_table", "state_seating_preference"]` | 前置为 T1、T2 均 `pending`；`completed=[task_001,task_002]`；`next_state=state_002` |
 
 ## 5. T3：回应入座安排
 

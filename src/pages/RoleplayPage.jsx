@@ -21,8 +21,9 @@ import {
   VOICE_INPUT_STATUS,
 } from '../services/voiceInputService.js'
 import { selectPronunciationTargetWords } from '../services/pronunciationAnalyzer.js'
+import { detectCommunicationStrategy } from '../services/communicationStrategies.js'
 
-function RoleplayPage({ lessonData, moduleProgress, onComplete, onProgress }) {
+function RoleplayPage({ lessonData, moduleProgress, sessionContext, onComplete, onProgress }) {
   const lesson = lessonData.lesson
   const roleplay = lessonData.getRoleplay()
   const taskObjective = lessonData.getTaskObjective()
@@ -73,8 +74,15 @@ function RoleplayPage({ lessonData, moduleProgress, onComplete, onProgress }) {
     : []
   const activeTaskRules = roleplay.task_rules
     .filter((rule) => activeTaskIds.includes(rule.task_id))
-  const responseHint = activeTaskRules
-    .map((rule) => rule.response_hint_zh)
+  const hintLevel = sessionContext?.hint_level || 'full'
+  const responseHint = hintLevel === 'none'
+    ? ''
+    : activeTaskRules
+    .map((rule) => (
+      hintLevel === 'reduced'
+        ? rule.short_hint_zh || rule.response_hint_zh
+        : rule.response_hint_zh
+    ))
     .filter(Boolean)
     .join(' ')
   const allowedIntents = activeTaskRules
@@ -159,6 +167,29 @@ function RoleplayPage({ lessonData, moduleProgress, onComplete, onProgress }) {
       return
     }
 
+    const communicationStrategy = detectCommunicationStrategy(userInput)
+    if (communicationStrategy) {
+      const focusedRule = activeTaskRules[0]
+      const reply = communicationStrategy === 'request_slow'
+        ? focusedRule?.simplified_prompt || currentState?.prompt || 'I will say it more slowly.'
+        : currentState?.prompt || focusedRule?.follow_up_prompt || 'Of course. I will repeat that.'
+      const strategyTurn = messages.length + 1
+      const nextMessages = [
+        ...messages,
+        { id: `strategy_${strategyTurn}_user`, speaker: 'user', text: userInput },
+        { id: `strategy_${strategyTurn}_ai`, speaker: 'ai', text: reply },
+      ]
+      setMessages(nextMessages)
+      setInputValue('')
+      setInputNotice(
+        communicationStrategy === 'request_slow'
+          ? '已请求对方说慢一点；本次不计入任务尝试。'
+          : '已请求对方重复；本次不计入任务尝试。',
+      )
+      saveProgress(machine, temporaryResult, nextMessages)
+      return
+    }
+
     const previousStateId = machine.current_state_id
     const analyzingMachine = submitTaskInput(machine)
     const turnNumber = temporaryResult.attempt_history.length + 1
@@ -173,6 +204,8 @@ function RoleplayPage({ lessonData, moduleProgress, onComplete, onProgress }) {
         active_tasks: activeTaskIds,
         context: JSON.stringify({
           scenario: roleplay.context,
+          scenario_variables: sessionContext?.scenario_variables || {},
+          communication_strategies: roleplay.communication_strategies || [],
           active_task_rules: activeTaskRules.map((rule) => ({
             task_id: rule.task_id,
             description: rule.description,
@@ -223,9 +256,19 @@ function RoleplayPage({ lessonData, moduleProgress, onComplete, onProgress }) {
       if (output.next_state === 'completed') {
         onComplete?.(nextTemporaryResult)
       }
-    } catch {
+    } catch (error) {
       setInputValue(userInput)
-      setInputNotice('AI 分析暂时不可用，请重新发送。')
+      const errorCode = error?.technical_status?.error_code
+      const notices = {
+        TIMEOUT: 'AI 响应超时，请检查网络后重新发送。',
+        NETWORK_ERROR: '无法连接 AI 服务，请检查网络或后端状态。',
+        HTTP_401: 'AI 服务鉴权失败，请检查后端 API Key。',
+        HTTP_429: 'AI 服务请求过于频繁，请稍后重试。',
+        HTTP_502: 'AI 模型服务暂时不可用，请稍后重试。',
+        HTTP_503: 'AI 后端尚未配置，请先设置 API Key。',
+        INVALID_RESPONSE: 'AI 返回格式异常，本次未计入任务尝试，请重试。',
+      }
+      setInputNotice(notices[errorCode] || 'AI 分析暂时不可用，本次未计入任务尝试，请重新发送。')
     } finally {
       setProcessing(false)
     }
@@ -327,6 +370,7 @@ function RoleplayPage({ lessonData, moduleProgress, onComplete, onProgress }) {
               messages={messages}
               processing={processing}
               responseHint={machine.phase === 'completed' ? '' : responseHint}
+              scenarioBrief={sessionContext?.scenario_brief_zh || []}
               userRole={roleplay.roles.user}
             />
             {inputNotice && <p className="roleplay-input-notice" role="status">{inputNotice}</p>}

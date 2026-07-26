@@ -5,9 +5,11 @@ import {
   createLessonAttempt,
   getLatestResumableAttempt,
   getLessonAttempt,
+  listLessonAttempts,
   resumeLessonAttempt,
   saveLessonProgress,
 } from '../services/lessonResultStorage.js'
+import { createLessonSessionContext } from './lessonSessionContext.js'
 
 export const LEARNING_FLOW_MODULES = Object.freeze([
   'scene',
@@ -36,6 +38,7 @@ function createFlowState(attempt, restored) {
     lifecycle_status: attempt.lifecycle_status,
     module_progress: moduleProgress,
     current_module_progress: moduleProgress[currentModule] || null,
+    session_context: attempt.session_context || {},
     restored,
   })
 }
@@ -111,6 +114,8 @@ export function initializeLearningFlow({
   lesson_id: lessonId,
   requested_module: requestedModule = 'scene',
   attempt_id: requestedAttemptId = '',
+  lesson_config: lessonConfig,
+  random,
 }, storage) {
   if (!lessonId) throw new Error('lesson_id is required to initialize the Learning Flow')
 
@@ -130,6 +135,11 @@ export function initializeLearningFlow({
   const createdAttempt = createLessonAttempt({
     lesson_id: lessonId,
     current_module: normalizeModule(requestedModule),
+    session_context: createLessonSessionContext({
+      lesson: lessonConfig,
+      previousAttempts: listLessonAttempts({ lesson_id: lessonId }, storage),
+      random,
+    }),
   }, storage)
 
   return createFlowState(createdAttempt, false)
@@ -138,12 +148,19 @@ export function initializeLearningFlow({
 export function createNewLearningFlow({
   lesson_id: lessonId,
   requested_module: requestedModule = 'scene',
+  lesson_config: lessonConfig,
+  random,
 }, storage) {
   if (!lessonId) throw new Error('lesson_id is required to create a new Learning Flow')
 
   const attempt = createLessonAttempt({
     lesson_id: lessonId,
     current_module: normalizeModule(requestedModule),
+    session_context: createLessonSessionContext({
+      lesson: lessonConfig,
+      previousAttempts: listLessonAttempts({ lesson_id: lessonId }, storage),
+      random,
+    }),
   }, storage)
 
   return createFlowState(attempt, false)

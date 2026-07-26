@@ -16,7 +16,7 @@
   "content": {
     "scene": {
       "scene_id": "restaurant_lesson_09", "scene_name": "Table service and takeaway", "description": "A customer requests table service and packs leftover food.",
-      "image_path": "assets/images/scenes/lesson-07-service.png", "image_style": "warm_cartoon_lifestyle_illustration", "image_ratio": "1672:941",
+      "image_path": "assets/images/scenes/lesson-07-service.webp", "image_style": "warm_cartoon_lifestyle_illustration", "image_ratio": "1672:941",
       "hotspots": [
         {"word": "napkin", "x": 14, "y": 76, "width": 19, "height": 17, "label_position": {"visible": true, "x": 12, "y": 65}},
         {"word": "knife", "x": 32, "y": 76, "width": 7, "height": 20, "label_position": {"visible": true, "x": 27, "y": 83}},

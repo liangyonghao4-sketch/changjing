@@ -1,5 +1,6 @@
 import AppSidebar from '../components/AppSidebar.jsx'
 import UiIcon from '../components/UiIcon.jsx'
+import { resolveSceneImageUrl } from '../data/assetResolver.js'
 import { RESTAURANT_LESSONS } from '../data/productCatalog.js'
 import { listLessonAttempts } from '../services/lessonResultStorage.js'
 
@@ -35,6 +36,9 @@ function openLesson(lessonId) {
 
 function RestaurantCoursePage() {
   const progress = readCourseProgress()
+  const searchParams = new URLSearchParams(window.location.search)
+  const accessNotice = searchParams.get('notice')
+  const requiredLesson = searchParams.get('required_lesson')
   const completedCount = RESTAURANT_LESSONS.filter((lesson) => progress.completedIds.has(lesson.lesson_id)).length
   const currentIndex = RESTAURANT_LESSONS.findIndex((lesson) => lesson.lesson_id === progress.currentLesson.lesson_id)
 
@@ -48,12 +52,20 @@ function RestaurantCoursePage() {
           </button>
           <h1>学习路径</h1>
           <p>按顺序完成课程，学会真实餐厅交流</p>
+          {accessNotice === 'prerequisite_incomplete' && (
+            <p className="data-status" role="status">
+              该课程尚未解锁，请先完成 Lesson {requiredLesson || '前一'}。
+            </p>
+          )}
+          {accessNotice === 'unavailable' && (
+            <p className="data-status" role="status">该课程暂未开放。</p>
+          )}
         </header>
 
         <div className="course-path-grid">
           <div className="course-path-main">
             <article className="restaurant-course-banner">
-              <img src="/assets/images/scenes/lesson-01-entry.png" alt="Restaurant 餐厅" />
+              <img src={resolveSceneImageUrl('assets/images/scenes/lesson-01-entry.webp')} alt="Restaurant 餐厅" />
               <div>
                 <h2>Restaurant <span>餐厅</span></h2>
                 <p>Lv1–Lv3 · 完整餐厅交流</p>
@@ -71,7 +83,7 @@ function RestaurantCoursePage() {
                 return (
                   <article className={`lesson-path-item${completed ? ' completed' : ''}${current ? ' current' : ''}${!enabled && !completed ? ' locked' : ''}`} key={lesson.lesson_id}>
                     <div className="lesson-path-marker">
-                      {lesson.image_path ? <img src={lesson.image_path} alt=""/> : <UiIcon name={lesson.icon} size={34}/>} 
+                      {lesson.image_path ? <img src={resolveSceneImageUrl(lesson.image_path)} alt=""/> : <UiIcon name={lesson.icon} size={34}/>} 
                       <span>{completed ? '✓' : !enabled ? <UiIcon name="lock" size={17}/> : lesson.lesson_number}</span>
                     </div>
                     <div className="lesson-path-copy">
@@ -99,7 +111,7 @@ function RestaurantCoursePage() {
             <h2>当前学习</h2>
             <div className="current-lesson-visual">
               {progress.currentLesson.image_path
-                ? <img src={progress.currentLesson.image_path} alt="当前课程"/>
+                ? <img src={resolveSceneImageUrl(progress.currentLesson.image_path)} alt="当前课程"/>
                 : <UiIcon name={progress.currentLesson.icon} size={64}/>} 
             </div>
             <h3>Restaurant · Lesson {progress.currentLesson.lesson_number}</h3>

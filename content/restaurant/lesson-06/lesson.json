@@ -18,7 +18,7 @@
       "scene_id": "restaurant_lesson_06",
       "scene_name": "Reservation and waiting",
       "description": "A host checks a reservation while customers wait near the restaurant entrance.",
-      "image_path": "assets/images/scenes/lesson-02-reservation.png",
+      "image_path": "assets/images/scenes/lesson-02-reservation.webp",
       "image_style": "warm_cartoon_lifestyle_illustration",
       "image_ratio": "1672:941",
       "hotspots": [

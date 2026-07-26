@@ -1,5 +1,6 @@
 import AppSidebar from '../components/AppSidebar.jsx'
 import UiIcon from '../components/UiIcon.jsx'
+import { resolveSceneImageUrl } from '../data/assetResolver.js'
 import { PRODUCT_SCENES, RESTAURANT_LESSONS } from '../data/productCatalog.js'
 import { listLessonAttempts } from '../services/lessonResultStorage.js'
 
@@ -58,14 +59,14 @@ function ProductHomePage() {
         <div className="product-home-grid">
           <div className="product-home-main">
             <article className="continue-card">
-              <img src="/assets/images/scenes/lesson-01-entry.png" alt="餐厅场景" />
+              <img src={resolveSceneImageUrl('assets/images/scenes/lesson-01-entry.webp')} alt="餐厅场景" />
               <div className="continue-card-body">
                 <span className="section-kicker"><UiIcon name="book" size={22}/>继续学习</span>
                 <h2>Restaurant <b>餐厅</b></h2>
                 <strong>当前课程：Lesson {currentLesson.lesson_number}</strong>
                 <p>{currentLesson.description}</p>
                 <div className="continue-progress-row">
-                  <span>场景进度&nbsp; {progress.completedCount} / 5 课已完成</span>
+                  <span>场景进度&nbsp; {progress.completedCount} / {RESTAURANT_LESSONS.length} 课已完成</span>
                   <div className="mini-progress"><i style={{ width: `${progressPercent}%` }}/></div>
                 </div>
               </div>
@@ -83,7 +84,7 @@ function ProductHomePage() {
                 {PRODUCT_SCENES.map((scene) => (
                   <article className={`scene-card ${scene.status}`} key={scene.scene_id}>
                     {scene.image_path ? (
-                      <img src={scene.image_path} alt={`${scene.name_zh}场景`} />
+                      <img src={resolveSceneImageUrl(scene.image_path)} alt={`${scene.name_zh}场景`} />
                     ) : (
                       <div className={`scene-placeholder scene-${scene.scene_id}`}>
                         <UiIcon name={scene.icon} size={58}/>
@@ -122,4 +123,3 @@ function ProductHomePage() {
 }
 
 export default ProductHomePage
-
